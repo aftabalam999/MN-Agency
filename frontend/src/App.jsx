@@ -1,0 +1,58 @@
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import Hosts from './pages/Hosts';
+import Services from './pages/Services';
+import Recharge from './pages/Recharge';
+import About from './pages/About';
+import Blog from './pages/Blog';
+import Contact from './pages/Contact';
+
+// Admin Imports
+import AdminLogin from './admin/Login';
+import AdminLayout from './admin/AdminLayout';
+import Dashboard from './admin/pages/Dashboard';
+import HostsAdmin from './admin/pages/HostsAdmin';
+import ServicesAdmin from './admin/pages/ServicesAdmin';
+import RechargeAdmin from './admin/pages/RechargeAdmin';
+import BlogAdmin from './admin/pages/BlogAdmin';
+import ContactsAdmin from './admin/pages/ContactsAdmin';
+import { Toaster } from 'react-hot-toast';
+import WhatsAppButton from './components/WhatsAppButton';
+
+function App() {
+  return (
+    <>
+      <Toaster position="top-right" toastOptions={{
+        style: { background: '#1F2937', color: '#fff', borderRadius: '12px', fontWeight: '500' }
+      }} />
+      <WhatsAppButton />
+      <Routes>
+      {/* Public Facing Pages */}
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="hosts" element={<Hosts />} />
+        <Route path="services" element={<Services />} />
+        <Route path="recharge" element={<Recharge />} />
+        <Route path="about" element={<About />} />
+        <Route path="blog" element={<Blog />} />
+        <Route path="contact" element={<Contact />} />
+      </Route>
+
+      {/* Admin Protected Block */}
+      <Route path="/admin/login" element={<AdminLogin />} />
+      
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="hosts" element={<HostsAdmin />} />
+        <Route path="services" element={<ServicesAdmin />} />
+        <Route path="recharge" element={<RechargeAdmin />} />
+        <Route path="blog" element={<BlogAdmin />} />
+        <Route path="contacts" element={<ContactsAdmin />} />
+      </Route>
+    </Routes>
+    </>
+  );
+}
+
+export default App;

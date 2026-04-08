@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+
+router.use('/auth', require('./authRoutes'));
+router.use('/hosts', require('./hostRoutes'));
+router.use('/services', require('./serviceRoutes'));
+router.use('/recharge-plans', require('./rechargePlanRoutes'));
+router.use('/blogs', require('./blogRoutes'));
+router.use('/contacts', require('./contactRoutes'));
+router.use('/upload', require('./uploadRoutes'));
+
+module.exports = router;

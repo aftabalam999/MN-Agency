@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary antialiased;
+  }
+}
+
+@layer components {
+  /* Cards */
+  .ui-card {
+    @apply bg-card rounded-2xl shadow-card p-6 md:p-8 transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)];
+  }
+
+  /* Buttons */
+  .ui-button {
+    @apply inline-flex items-center justify-center bg-primary text-white rounded-xl px-8 py-3 font-medium transition-all duration-300 ease-in-out hover:opacity-90 hover:shadow-card hover:-translate-y-1 active:translate-y-0 active:shadow-none;
+  }
+
+  /* Section Styles */
+  .ui-section {
+    @apply py-8 md:py-16 px-4 md:px-8 mx-auto w-full max-w-7xl;
+  }
+
+  /* Section Headings */
+  .ui-section-header {
+    @apply flex flex-col items-center text-center mb-12;
+  }
+
+  .ui-pill {
+    @apply bg-primary/10 text-primary px-6 py-2 rounded-full font-semibold uppercase tracking-wider text-sm mb-4 inline-block;
+  }
+
+  .ui-heading {
+    @apply text-3xl md:text-4xl font-extrabold text-text-primary;
+  }
+  
+  .ui-subtext {
+    @apply mt-4 text-text-secondary max-w-2xl text-lg;
+  }
+}

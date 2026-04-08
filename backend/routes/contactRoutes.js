@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { getContacts, createContact } = require('../controllers/contactController');
+const { protect } = require('../middleware/authMiddleware');
+
+router.route('/')
+  .get(protect, getContacts)
+  .post(createContact);
+
+module.exports = router;
