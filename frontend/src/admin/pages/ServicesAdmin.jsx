@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../../services/api';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
+import ImageUploader from '../../components/ImageUploader';
 
 const ServicesAdmin = () => {
   const [services, setServices] = useState([]);
@@ -36,7 +37,7 @@ const ServicesAdmin = () => {
         <h3 className="text-xl font-bold mb-4">Add New Service</h3>
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input type="text" placeholder="App Name" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="text" placeholder="Logo URL" required value={formData.logo} onChange={e => setFormData({...formData, logo: e.target.value})} className="border p-3 rounded-lg" />
+          <ImageUploader value={formData.logo} onChange={(url) => setFormData({...formData, logo: url})} placeholder="Logo URL" />
           <input type="text" placeholder="Agency ID" required value={formData.agencyId} onChange={e => setFormData({...formData, agencyId: e.target.value})} className="border p-3 rounded-lg" />
           <input type="text" placeholder="Coin Seller ID" required value={formData.coinSellerId} onChange={e => setFormData({...formData, coinSellerId: e.target.value})} className="border p-3 rounded-lg" />
           <input type="url" placeholder="Join Link URL" required value={formData.joinLink} onChange={e => setFormData({...formData, joinLink: e.target.value})} className="border p-3 rounded-lg md:col-span-2" />

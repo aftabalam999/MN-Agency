@@ -25,7 +25,7 @@ const HostCard = ({ host }) => {
       <div className="p-6 flex flex-col flex-grow">
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-xl font-bold text-text-primary">{host?.name || 'Name'}</h3>
-          <span className="font-bold text-primary">${host?.price || 0}/hr</span>
+          <span className="font-bold text-primary">${host?.price || 0}</span>
         </div>
         <p className="text-text-secondary text-sm mb-4">{host?.category || 'Category'}</p>
         <button className="inline-flex items-center justify-center bg-primary text-white rounded-xl px-4 py-2 mt-auto font-medium transition-all duration-300 hover:opacity-90 hover:shadow-sm">

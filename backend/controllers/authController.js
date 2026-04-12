@@ -1,6 +1,9 @@
 const Admin = require('../models/Admin');
 const asyncHandler = require('../middleware/asyncHandler');
 const jwt = require('jsonwebtoken');
+const { OAuth2Client } = require('google-auth-library');
+
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -13,6 +16,11 @@ const generateToken = (id) => {
 // @access  Public
 exports.loginAdmin = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
+
+  if (!email.endsWith('@mnagency.cv')) {
+    res.status(401);
+    throw new Error('Only @mnagency.cv emails are allowed to login');
+  }
 
   const admin = await Admin.findOne({ email });
 
@@ -35,6 +43,11 @@ exports.loginAdmin = asyncHandler(async (req, res) => {
 exports.registerAdmin = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
+  if (!email.endsWith('@mnagency.cv')) {
+    res.status(400);
+    throw new Error('Only @mnagency.cv emails are allowed to register');
+  }
+
   const adminExists = await Admin.findOne({ email });
   if (adminExists) {
     res.status(400);
@@ -53,5 +66,49 @@ exports.registerAdmin = asyncHandler(async (req, res) => {
   } else {
     res.status(400);
     throw new Error('Failed to create admin profile');
+  }
+});
+
+// @desc    Auth admin with Google
+// @route   POST /api/auth/google
+// @access  Public
+exports.googleLogin = asyncHandler(async (req, res) => {
+  const { token } = req.body;
+
+  try {
+    const ticket = await client.verifyIdToken({
+      idToken: token,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    
+    const payload = ticket.getPayload();
+    const { email, name } = payload;
+
+    if (!email.endsWith('@mnagency.cv')) {
+      res.status(401);
+      throw new Error('Only @mnagency.cv emails are allowed to login');
+    }
+
+    let admin = await Admin.findOne({ email });
+
+    if (!admin) {
+      // Auto-register for Google Login with valid domain
+      admin = await Admin.create({ 
+        name, 
+        email, 
+        password: Math.random().toString(36).slice(-8) + Math.random().toString(36).slice(-8)
+      });
+    }
+
+    res.json({
+      _id: admin._id,
+      name: admin.name,
+      email: admin.email,
+      token: generateToken(admin._id),
+    });
+  } catch (error) {
+    console.error("Google Login Error:", error);
+    res.status(401);
+    throw new Error(error.message || 'Google Login processing failed');
   }
 });

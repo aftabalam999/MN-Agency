@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../../services/api';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
+import ImageUploader from '../../components/ImageUploader';
 
 const BlogAdmin = () => {
   const [blogs, setBlogs] = useState([]);
@@ -36,7 +37,7 @@ const BlogAdmin = () => {
         <h3 className="text-xl font-bold mb-4">Post New Article</h3>
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input type="text" placeholder="Blog Title" required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="text" placeholder="Image URL" required value={formData.image} onChange={e => setFormData({...formData, image: e.target.value})} className="border p-3 rounded-lg" />
+          <ImageUploader value={formData.image} onChange={(url) => setFormData({...formData, image: url})} placeholder="Image URL" />
           <textarea placeholder="Article Content" rows="4" required value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} className="border p-3 rounded-lg md:col-span-2"></textarea>
           <div className="md:col-span-2">
             <Button type="submit">Publish Article</Button>

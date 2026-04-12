@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../../services/api';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
+import ImageUploader from '../../components/ImageUploader';
 
 const HostsAdmin = () => {
   const [hosts, setHosts] = useState([]);
@@ -40,9 +41,9 @@ const HostsAdmin = () => {
         <h3 className="text-xl font-bold mb-4">Add New Host</h3>
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input type="text" placeholder="Name" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="text" placeholder="Image URL" required value={formData.image} onChange={e => setFormData({...formData, image: e.target.value})} className="border p-3 rounded-lg" />
+          <ImageUploader value={formData.image} onChange={(url) => setFormData({...formData, image: url})} placeholder="Image URL" />
           <input type="text" placeholder="Category" required value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="number" placeholder="Price (/hr)" required value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} className="border p-3 rounded-lg" />
+          <input type="number" placeholder="Price" required value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} className="border p-3 rounded-lg" />
           <div className="md:col-span-2">
             <Button type="submit" disabled={loading}>Add Host</Button>
           </div>

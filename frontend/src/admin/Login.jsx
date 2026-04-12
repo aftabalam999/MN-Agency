@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import Card from '../components/Card';
 import Button from '../components/Button';
+import { GoogleLogin } from '@react-oauth/google';
 
 const AdminLogin = () => {
   const [email, setEmail] = useState('');
@@ -38,6 +39,30 @@ const AdminLogin = () => {
           </div>
           <Button type="submit" className="w-full mt-6">Login to Dashboard</Button>
         </form>
+
+        <div className="mt-6 flex items-center justify-center">
+          <div className="border-t border-gray-200 w-full"></div>
+          <span className="bg-white px-4 text-sm text-gray-500">or</span>
+          <div className="border-t border-gray-200 w-full"></div>
+        </div>
+        
+        <div className="mt-6 flex justify-center">
+          <GoogleLogin
+            onSuccess={async (credentialResponse) => {
+              try {
+                const { data } = await api.post('/auth/google', { token: credentialResponse.credential });
+                localStorage.setItem('adminInfo', JSON.stringify(data));
+                navigate('/admin/dashboard');
+              } catch (err) {
+                setError(err.response?.data?.message || 'Google Login failed');
+              }
+            }}
+            onError={() => {
+              setError('Google Login Failed');
+            }}
+            useOneTap
+          />
+        </div>
       </Card>
     </div>
   );
