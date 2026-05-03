@@ -1,6 +1,10 @@
+import useSettings from '../hooks/useSettings';
+
 const WhatsAppButton = () => {
-  const message = encodeURIComponent("Hello! I'm interested in joining MN Agency.");
-  const phone = "1234567890"; // Placeholder phone number
+  const { settings } = useSettings();
+  const phone = settings.global?.whatsapp || "1234567890";
+  const name = settings.global?.name1 || "MN";
+  const message = encodeURIComponent(`Hello! I'm interested in joining ${name} Agency.`);
 
   return (
     <a 

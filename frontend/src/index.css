@@ -11,33 +11,63 @@
 @layer components {
   /* Cards */
   .ui-card {
-    @apply bg-card rounded-2xl shadow-card p-6 md:p-8 transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)];
+    @apply bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-6 md:p-8 transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl;
   }
 
   /* Buttons */
   .ui-button {
-    @apply inline-flex items-center justify-center bg-primary text-white rounded-xl px-8 py-3 font-medium transition-all duration-300 ease-in-out hover:opacity-90 hover:shadow-card hover:-translate-y-1 active:translate-y-0 active:shadow-none;
+    @apply inline-flex items-center justify-center bg-primary text-white rounded-full px-8 py-3.5 font-bold transition-all duration-300 ease-in-out hover:opacity-90 hover:shadow-lg active:scale-95;
+  }
+
+  .ui-button-outline {
+    @apply inline-flex items-center justify-center bg-transparent text-primary border-2 border-primary rounded-full px-8 py-3.5 font-bold transition-all duration-300 ease-in-out hover:bg-primary hover:text-white active:scale-95;
   }
 
   /* Section Styles */
   .ui-section {
-    @apply py-8 md:py-16 px-4 md:px-8 mx-auto w-full max-w-7xl;
+    @apply py-16 md:py-24 px-4 md:px-8 mx-auto w-full max-w-7xl;
+  }
+
+  .ui-floating-card {
+    @apply bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/20 absolute;
+  }
+
+  .ui-glass {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20;
   }
 
   /* Section Headings */
   .ui-section-header {
-    @apply flex flex-col items-center text-center mb-12;
+    @apply flex flex-col items-center text-center mb-16;
   }
 
   .ui-pill {
-    @apply bg-primary/10 text-primary px-6 py-2 rounded-full font-semibold uppercase tracking-wider text-sm mb-4 inline-block;
+    @apply bg-primary/10 text-primary px-6 py-2 rounded-full font-bold uppercase tracking-widest text-xs mb-6 inline-block;
   }
 
   .ui-heading {
-    @apply text-3xl md:text-4xl font-extrabold text-text-primary;
+    @apply text-4xl md:text-6xl font-black text-text-primary tracking-tight leading-tight;
   }
   
   .ui-subtext {
-    @apply mt-4 text-text-secondary max-w-2xl text-lg;
+    @apply mt-6 text-text-secondary max-w-2xl text-lg md:text-xl leading-relaxed;
   }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 4s ease-in-out infinite;
 }

@@ -17,6 +17,9 @@ import ServicesAdmin from './admin/pages/ServicesAdmin';
 import RechargeAdmin from './admin/pages/RechargeAdmin';
 import BlogAdmin from './admin/pages/BlogAdmin';
 import ContactsAdmin from './admin/pages/ContactsAdmin';
+import SettingsAdmin from './admin/pages/SettingsAdmin';
+import PagesAdmin from './admin/pages/PagesAdmin';
+import CustomPage from './pages/CustomPage';
 import { Toaster } from 'react-hot-toast';
 import WhatsAppButton from './components/WhatsAppButton';
 
@@ -37,6 +40,7 @@ function App() {
         <Route path="about" element={<About />} />
         <Route path="blog" element={<Blog />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="p/:slug" element={<CustomPage />} />
       </Route>
 
       {/* Admin Protected Block */}
@@ -49,6 +53,8 @@ function App() {
         <Route path="recharge" element={<RechargeAdmin />} />
         <Route path="blog" element={<BlogAdmin />} />
         <Route path="contacts" element={<ContactsAdmin />} />
+        <Route path="settings" element={<SettingsAdmin />} />
+        <Route path="pages" element={<PagesAdmin />} />
       </Route>
     </Routes>
     </>

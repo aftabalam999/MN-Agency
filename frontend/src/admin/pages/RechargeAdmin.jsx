@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useState, useCallback } from 'react';
 import api from '../../services/api';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
@@ -7,11 +8,12 @@ const RechargeAdmin = () => {
   const [recharges, setRecharges] = useState([]);
   const [formData, setFormData] = useState({ appName: '', price: 0, coins: 0 });
 
-  const fetchRecharges = async () => {
+  const fetchRecharges = useCallback(async () => {
     try { const { data } = await api.get('/recharge-plans'); setRecharges(data); } 
     catch (err) { console.error(err); }
-  };
-  useEffect(() => { fetchRecharges(); }, []);
+  }, []);
+
+  useEffect(() => { fetchRecharges(); }, [fetchRecharges]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

@@ -8,5 +8,7 @@ router.use('/recharge-plans', require('./rechargePlanRoutes'));
 router.use('/blogs', require('./blogRoutes'));
 router.use('/contacts', require('./contactRoutes'));
 router.use('/upload', require('./uploadRoutes'));
+router.use('/settings', require('./settingRoutes'));
+router.use('/pages', require('./pageRoutes'));
 
 module.exports = router;

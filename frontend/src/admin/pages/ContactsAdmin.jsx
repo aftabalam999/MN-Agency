@@ -5,11 +5,13 @@ import Card from '../../components/Card';
 const ContactsAdmin = () => {
   const [messages, setMessages] = useState([]);
 
-  const fetchMessages = async () => {
-    try { const { data } = await api.get('/contacts'); setMessages(data); } 
-    catch (err) { console.error(err); }
-  };
-  useEffect(() => { fetchMessages(); }, []);
+  useEffect(() => {
+    const fetchMessages = async () => {
+      try { const { data } = await api.get('/contacts'); setMessages(data); } 
+      catch (err) { console.error(err); }
+    };
+    fetchMessages();
+  }, []);
 
   return (
     <div>

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useState, useCallback } from 'react';
 import api from '../../services/api';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
@@ -8,11 +9,12 @@ const ServicesAdmin = () => {
   const [services, setServices] = useState([]);
   const [formData, setFormData] = useState({ name: '', logo: '', agencyId: '', coinSellerId: '', joinLink: '' });
 
-  const fetchServices = async () => {
+  const fetchServices = useCallback(async () => {
     try { const { data } = await api.get('/services'); setServices(data); } 
     catch (err) { console.error(err); }
-  };
-  useEffect(() => { fetchServices(); }, []);
+  }, []);
+
+  useEffect(() => { fetchServices(); }, [fetchServices]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
