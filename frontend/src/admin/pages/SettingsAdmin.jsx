@@ -433,6 +433,28 @@ const SettingsAdmin = () => {
         </div>
       </Card>
 
+      {/* Meetups Page Header */}
+      <Card>
+        <h3 className="text-xl font-bold mb-6 border-b pb-2 text-primary">Meetups Page Header</h3>
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-bold mb-1">Pill Text</label>
+              <input className="w-full border p-3 rounded-lg" value={settings.meetups?.pill || ''} onChange={e => handleChange('meetups', 'pill', e.target.value)} />
+            </div>
+            <div>
+              <label className="block text-sm font-bold mb-1">Section Title</label>
+              <input className="w-full border p-3 rounded-lg" value={settings.meetups?.title || ''} onChange={e => handleChange('meetups', 'title', e.target.value)} />
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-bold mb-1">Subtitle</label>
+            <textarea className="w-full border p-3 rounded-lg" rows="2" value={settings.meetups?.subtext || ''} onChange={e => handleChange('meetups', 'subtext', e.target.value)} />
+          </div>
+          <Button onClick={() => handleUpdate('meetups', settings.meetups)}>Save Meetups Header</Button>
+        </div>
+      </Card>
+
       {/* Footer Section */}
       <Card>
         <h3 className="text-xl font-bold mb-6 border-b pb-2 text-primary">Footer Section</h3>

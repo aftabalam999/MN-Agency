@@ -9,7 +9,7 @@ const navItems = [
   { name: 'Services', path: '/services' },
   { name: 'Recharge', path: '/recharge' },
   { name: 'About', path: '/about' },
-  { name: 'Blog', path: '/blog' },
+  { name: 'Meetup', path: '/meetup' },
   { name: 'Contact', path: '/contact' },
 ];
 

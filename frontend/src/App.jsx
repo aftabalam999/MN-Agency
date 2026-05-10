@@ -5,7 +5,7 @@ import Hosts from './pages/Hosts';
 import Services from './pages/Services';
 import Recharge from './pages/Recharge';
 import About from './pages/About';
-import Blog from './pages/Blog';
+import Meetups from './pages/Meetups';
 import Contact from './pages/Contact';
 
 // Admin Imports
@@ -15,7 +15,7 @@ import Dashboard from './admin/pages/Dashboard';
 import HostsAdmin from './admin/pages/HostsAdmin';
 import ServicesAdmin from './admin/pages/ServicesAdmin';
 import RechargeAdmin from './admin/pages/RechargeAdmin';
-import BlogAdmin from './admin/pages/BlogAdmin';
+import MeetupsAdmin from './admin/pages/MeetupsAdmin';
 import ContactsAdmin from './admin/pages/ContactsAdmin';
 import SettingsAdmin from './admin/pages/SettingsAdmin';
 import PagesAdmin from './admin/pages/PagesAdmin';
@@ -38,7 +38,7 @@ function App() {
         <Route path="services" element={<Services />} />
         <Route path="recharge" element={<Recharge />} />
         <Route path="about" element={<About />} />
-        <Route path="blog" element={<Blog />} />
+        <Route path="meetup" element={<Meetups />} />
         <Route path="contact" element={<Contact />} />
         <Route path="p/:slug" element={<CustomPage />} />
       </Route>
@@ -51,7 +51,7 @@ function App() {
         <Route path="hosts" element={<HostsAdmin />} />
         <Route path="services" element={<ServicesAdmin />} />
         <Route path="recharge" element={<RechargeAdmin />} />
-        <Route path="blog" element={<BlogAdmin />} />
+        <Route path="meetup" element={<MeetupsAdmin />} />
         <Route path="contacts" element={<ContactsAdmin />} />
         <Route path="settings" element={<SettingsAdmin />} />
         <Route path="pages" element={<PagesAdmin />} />

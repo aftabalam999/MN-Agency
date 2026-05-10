@@ -3,7 +3,7 @@
 Welcome to the full-stack MERN platform built for the MN Talent Agency!
 
 ## Features
-- Dynamic CMS targeting independent MongoDB schemas for Hosts, Services, React Plans, and Blogs.
+- Dynamic CMS targeting independent MongoDB schemas for Hosts, Services, React Plans, and Meetups.
 - Robust React frontend adopting standard 16px-20px strict aesthetic Tailwind UI principles.
 - End-to-end encrypted Admin JWT authentication gating destructive route capabilities natively.
 - Automated API integrations binding Cloudinary image uploading frameworks.
