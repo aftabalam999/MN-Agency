@@ -13,8 +13,7 @@ export default defineConfig({
     }
   },
   build: {
-    target: 'esnext',
-    minify: 'esbuild',
+    // Use Vite 8's default oxc minifier (no separate esbuild needed)
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -25,7 +24,5 @@ export default defineConfig({
       }
     }
   },
-  esbuild: {
-    drop: ['console', 'debugger'],
-  }
 })
+

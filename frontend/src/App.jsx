@@ -16,6 +16,9 @@ const Meetups = lazy(() => import('./pages/Meetups'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Career = lazy(() => import('./pages/Career'));
 const CustomPage = lazy(() => import('./pages/CustomPage'));
+const TermsConditions = lazy(() => import('./pages/TermsConditions'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const HelpSupport = lazy(() => import('./pages/HelpSupport'));
 
 // Admin Lazy Imports
 const AdminLogin = lazy(() => import('./admin/Login'));
@@ -48,6 +51,9 @@ function App() {
             <Route path="meetup" element={<Meetups />} />
             <Route path="contact" element={<Contact />} />
             <Route path="career" element={<Career />} />
+            <Route path="terms-conditions" element={<TermsConditions />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="help-support" element={<HelpSupport />} />
             <Route path="p/:slug" element={<CustomPage />} />
           </Route>
 
