@@ -25,9 +25,9 @@ const MeetupsAdmin = () => {
         api.get('/meetups'),
         api.get('/settings')
       ]);
-      setMeetups(meetupsRes.data);
-      if (settingsRes.data.meetup_sections) {
-        setPageSections(settingsRes.data.meetup_sections);
+      setMeetups(Array.isArray(meetupsRes.data) ? meetupsRes.data : []);
+      if (settingsRes.data && settingsRes.data.meetup_sections) {
+        setPageSections(Array.isArray(settingsRes.data.meetup_sections) ? settingsRes.data.meetup_sections : []);
       }
     } catch (err) {
       console.error(err);
@@ -55,11 +55,11 @@ const MeetupsAdmin = () => {
       }
 
       const payload = {
-        title: formData.title.trim(),
-        image: formData.image,
+        title: (formData.title || '').trim(),
+        image: formData.image || '',
         description: formData.description || 'No description provided',
-        date: formData.date,
-        section: formData.section.trim()
+        date: formData.date || '',
+        section: (formData.section || '').trim()
       };
 
       if (editingId) {
@@ -167,7 +167,9 @@ const MeetupsAdmin = () => {
               No sections created yet. Click "+ Add New Section" to start.
             </div>
           )}
-          {pageSections.map((section, index) => (
+          {(pageSections || []).map((section, index) => {
+            if (!section) return null;
+            return (
             <Card key={index} className="relative group border-2 border-transparent hover:border-primary/20 transition-all overflow-visible">
               <button 
                 onClick={() => removeSection(index)}
@@ -218,7 +220,8 @@ const MeetupsAdmin = () => {
                 </div>
               </div>
             </Card>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -250,7 +253,7 @@ const MeetupsAdmin = () => {
                   onChange={e => setFormData({...formData, section: e.target.value})}
                 >
                   <option value="">-- Choose which Title this belongs to --</option>
-                  {pageSections.filter(s => s.title).map((s, i) => (
+                  {(pageSections || []).filter(s => s && s.title).map((s, i) => (
                     <option key={i} value={s.title}>{s.title}</option>
                   ))}
                 </select>
@@ -350,7 +353,9 @@ const MeetupsAdmin = () => {
                   <td colSpan="4" className="p-20 text-center text-gray-300 font-medium italic">No meetups scheduled yet.</td>
                 </tr>
               )}
-              {meetups.map(meetup => (
+              {(meetups || []).map(meetup => {
+                if (!meetup) return null;
+                return (
                 <tr key={meetup._id} className="hover:bg-gray-50/50 transition-colors group">
                   <td className="p-6">
                     <div className="font-bold text-text-primary group-hover:text-primary transition-colors">{meetup.title}</div>
@@ -372,7 +377,8 @@ const MeetupsAdmin = () => {
                     </div>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

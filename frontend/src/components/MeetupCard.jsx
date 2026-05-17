@@ -5,6 +5,8 @@ const MeetupCard = ({ meetup }) => {
         <img 
           src={meetup?.image || 'https://via.placeholder.com/600x400'} 
           alt={meetup?.title || 'Meetup'} 
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>

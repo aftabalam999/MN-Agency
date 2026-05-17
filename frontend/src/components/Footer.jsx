@@ -43,6 +43,7 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-sm font-bold opacity-80">
+            <Link to="/career" className="hover:opacity-100 transition-opacity whitespace-nowrap">Career</Link>
             <Link to="/privacy-policy" className="hover:opacity-100 transition-opacity whitespace-nowrap">Privacy Policy</Link>
             <Link to="/terms-conditions" className="hover:opacity-100 transition-opacity whitespace-nowrap">Terms & Conditions</Link>
             <Link to="/help-support" className="hover:opacity-100 transition-opacity whitespace-nowrap">Help & Support</Link>
