@@ -1,81 +1,76 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-import { useEffect, useState, useCallback } from 'react';
-import api from '../../services/api';
-import Card from '../../components/Card';
-import Button from '../../components/Button';
+import { useState } from 'react';
 import ImageUploader from '../../components/ImageUploader';
+import Button from '../../components/Button';
+import useCollection from '../useCollection';
+import { AdminTitle, Panel, Input, EmptyRow, RowButton } from '../ui';
+
+const blank = { name: '', image: '', category: '', price: 0, status: 'available', isActive: true };
 
 const HostsAdmin = () => {
-  const [hosts, setHosts] = useState([]);
-  const [formData, setFormData] = useState({ name: '', image: '', category: '', price: 0 });
-  const [loading, setLoading] = useState(false);
+  const { items, loading, save, remove } = useCollection('/hosts', 'Host');
+  const [form, setForm] = useState(blank);
+  const [editing, setEditing] = useState(null);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
-  const fetchHosts = useCallback(async () => {
-    try { const { data } = await api.get('/hosts'); setHosts(data); } 
-    catch (err) { console.error(err); }
-  }, []);
-
-  useEffect(() => { fetchHosts(); }, [fetchHosts]);
-
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    try {
-      await api.post('/hosts', formData);
-      setFormData({ name: '', image: '', category: '', price: 0 });
-      fetchHosts();
-    } catch (err) { console.error(err); }
-    setLoading(false);
+    if (await save(editing, { ...form, price: Number(form.price) || 0 })) { setForm(blank); setEditing(null); }
   };
 
-  const handleDelete = async (id) => {
-    if (window.confirm('Delete this host?')) {
-      try { await api.delete(`/hosts/${id}`); fetchHosts(); }
-      catch (err) { console.error(err); }
-    }
+  const edit = (h) => {
+    setEditing(h._id);
+    setForm({ ...blank, ...h });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-text-primary mb-8">Manage Hosts</h1>
-      <Card className="mb-8">
-        <h3 className="text-xl font-bold mb-4">Add New Host</h3>
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input type="text" placeholder="Name" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="border p-3 rounded-lg" />
-          <ImageUploader value={formData.image} onChange={(url) => setFormData({...formData, image: url})} placeholder="Image URL" />
-          <input type="text" placeholder="Category" required value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="number" placeholder="Price" required value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} className="border p-3 rounded-lg" />
-          <div className="md:col-span-2">
-            <Button type="submit" disabled={loading}>Add Host</Button>
+      <AdminTitle title="Hosts" text="Hosts shown on the Hosts page." />
+      <Panel title={editing ? `Edit ${form.name || 'host'}` : 'Add a host'} className="mb-6">
+        <form onSubmit={submit} className="grid gap-4 md:grid-cols-2">
+          <Input label="Name" id="host-name" required value={form.name} onChange={set('name')} />
+          <Input label="Category" id="host-category" required value={form.category} onChange={set('category')} hint="e.g. Singer, Gamer, Chat" />
+          <div className="adm-label md:col-span-2">
+            <label htmlFor="host-image">Photo</label>
+            <ImageUploader id="host-image" value={form.image} onChange={(url) => setForm({ ...form, image: url })} placeholder="Paste a photo link or upload" />
+          </div>
+          <Input label="Price (optional)" id="host-price" type="number" min="0" value={form.price} onChange={set('price')} hint="Leave 0 to hide the price" />
+          <label className="adm-label">Status
+            <select id="host-status" className="adm-input" value={form.status} onChange={set('status')}>
+              <option value="available">Available</option>
+              <option value="live">Live</option>
+              <option value="busy">Busy</option>
+            </select>
+          </label>
+          <label className="flex min-h-[44px] items-center gap-3 font-semibold text-text-primary md:col-span-2">
+            <input id="host-active" type="checkbox" checked={form.isActive !== false} onChange={set('isActive')} /> Show on the website
+          </label>
+          <div className="flex flex-wrap gap-2 md:col-span-2">
+            <Button type="submit">{editing ? 'Save changes' : 'Add host'}</Button>
+            {editing && <Button variant="outline" onClick={() => { setEditing(null); setForm(blank); }}>Cancel</Button>}
           </div>
         </form>
-      </Card>
+      </Panel>
 
-      <Card>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b text-text-secondary">
-                <th className="p-4">Name</th><th className="p-4">Category</th><th className="p-4">Price</th><th className="p-4">Status</th><th className="p-4">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hosts.map(host => (
-                <tr key={host._id} className="border-b last:border-0 hover:bg-gray-50 transition-colors">
-                  <td className="p-4 font-medium">{host.name}</td>
-                  <td className="p-4">{host.category}</td>
-                  <td className="p-4">${host.price}</td>
-                  <td className="p-4 capitalize">{host.status}</td>
-                  <td className="p-4">
-                    <button onClick={() => handleDelete(host._id)} className="text-red-500 font-semibold hover:text-red-700">Delete</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
+      <Panel title={`All hosts (${items.length})`}>
+        {loading ? <EmptyRow>Loading…</EmptyRow> : items.length === 0 ? <EmptyRow>No hosts yet. Add your first one above.</EmptyRow> : (
+          <ul className="divide-y divide-mnline">
+            {items.map((h) => (
+              <li key={h._id} className="flex flex-wrap items-center gap-3 py-3">
+                {h.image ? <img src={h.image} alt="" className="h-12 w-12 rounded-xl object-cover" /> : <span className="grid h-12 w-12 place-items-center rounded-xl bg-mnblush font-black text-mnpink">{h.name?.[0]}</span>}
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold text-text-primary">{h.name} {h.isActive === false && <span className="ml-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">Hidden</span>}</div>
+                  <div className="text-sm capitalize text-text-secondary">{h.category} · {h.status}{Number(h.price) > 0 ? ` · $${h.price}` : ''}</div>
+                </div>
+                <RowButton onClick={() => edit(h)}>Edit</RowButton>
+                <RowButton danger onClick={() => remove(h._id, h.name)}>Delete</RowButton>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 };
+
 export default HostsAdmin;

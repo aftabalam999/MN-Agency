@@ -113,13 +113,13 @@ const screens = {
   ),
 };
 
-const PhoneMockup = ({ variant = 'live', className = '' }) => {
+const PhoneMockup = ({ variant = 'live', image, alt = '', className = '' }) => {
   const Screen = screens[variant] || screens.live;
   return (
     <div className={`relative aspect-[9/18.5] rounded-[38px] bg-[#111] p-2.5 shadow-[0_40px_70px_-30px_rgba(59,13,74,0.6)] ring-2 ring-[#333] ${className}`}>
       <div className="absolute left-1/2 top-4 z-20 h-5 w-[34%] -translate-x-1/2 rounded-xl bg-black" />
       <div className="relative h-full overflow-hidden rounded-[30px] text-xs text-white">
-        <Screen />
+        {image ? <img src={image} alt={alt} className="h-full w-full object-cover" /> : <Screen />}
       </div>
     </div>
   );

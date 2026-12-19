@@ -1,26 +1,49 @@
-const ServiceCard = ({ service }) => {
+import { useState } from 'react';
+
+const CopyRow = ({ label, value }) => {
+  const [copied, setCopied] = useState(false);
+  if (!value) return null;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* clipboard not allowed: the ID is still visible to copy by hand */
+    }
+  };
   return (
-    <div className="bg-card rounded-2xl shadow-card p-6 md:p-8 transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] flex flex-col items-center text-center">
-      <div className="w-24 h-24 rounded-full bg-background mb-6 p-4 shadow-sm flex items-center justify-center overflow-hidden">
-        <img 
-          src={service?.logo || 'https://via.placeholder.com/150'} 
-          alt={service?.name || 'Service'} 
-          className="max-w-full max-h-full object-contain" 
-        />
+    <div className="flex items-center justify-between gap-3 rounded-2xl bg-mnblush px-4 py-2.5">
+      <div className="min-w-0">
+        <div className="text-xs text-text-secondary">{label}</div>
+        <div className="truncate font-bold text-text-primary">{value}</div>
       </div>
-      <h3 className="text-xl font-bold text-text-primary mb-2">{service?.name || 'Service Name'}</h3>
-      <p className="text-sm text-text-secondary mb-6">Agency ID: {service?.agencyId || 'N/A'}</p>
-      
-      <a 
-        href={service?.joinLink || '#'} 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="inline-flex items-center justify-center w-full bg-primary text-white rounded-xl px-6 py-3 font-medium transition-all duration-300 ease-in-out hover:opacity-90 hover:shadow-card hover:-translate-y-1 active:translate-y-0 active:shadow-none"
-      >
-        Join Now
-      </a>
+      <button onClick={copy} className="min-h-[40px] flex-none rounded-xl bg-white px-3 text-sm font-bold text-mnpink">
+        {copied ? 'Copied' : 'Copy'}
+      </button>
     </div>
   );
 };
+
+const ServiceCard = ({ service, joinText = 'Join now' }) => (
+  <div className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-mnline transition hover:shadow-[0_24px_40px_-24px_rgba(59,13,74,0.45)]">
+    <div className="mb-5 flex items-center gap-4">
+      <div className="grid h-16 w-16 flex-none place-items-center overflow-hidden rounded-2xl bg-mnblush">
+        {service?.logo ? <img src={service.logo} alt="" className="h-full w-full object-contain p-1.5" /> : <span className="text-2xl font-black text-mnpink">{String(service?.name || '?')[0]}</span>}
+      </div>
+      <h3 className="text-xl font-black text-text-primary">{service?.name}</h3>
+    </div>
+    <div className="grid gap-2.5">
+      <CopyRow label="Agency ID" value={service?.agencyId} />
+      <CopyRow label="Coin seller ID" value={service?.coinSellerId} />
+    </div>
+    {service?.joinLink && (
+      <a href={service.joinLink} target="_blank" rel="noopener noreferrer"
+        className="mt-5 inline-flex min-h-[50px] items-center justify-center rounded-2xl bg-gradient-to-r from-mnpink to-mnorange px-6 font-bold text-white">
+        {joinText}
+      </a>
+    )}
+  </div>
+);
 
 export default ServiceCard;

@@ -1,90 +1,64 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api';
-import SectionTitle from '../components/SectionTitle';
+import useContent from '../hooks/useContent';
 import MeetupCard from '../components/MeetupCard';
-import useSettings from '../hooks/useSettings';
-import FadeIn from '../components/FadeIn';
-import PageSkeleton from '../components/PageSkeleton';
+import { PageHero, Band, H2, Lead, Pill, Empty, LoadingGrid } from '../components/ui';
+
+// Events and their sections are managed in Admin → Meetups;
+// the page header in Admin → Site content → Meetups page.
+const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
 
 const Meetups = () => {
+  const { content: c, settings, loading: settingsLoading } = useContent('page_meetups');
   const [meetups, setMeetups] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { settings, loading: settingsLoading } = useSettings();
 
   useEffect(() => {
-    const fetchMeetups = async () => {
-      try {
-        const { data } = await api.get('/meetups');
-        setMeetups(Array.isArray(data) ? data : []);
-      } catch (error) {
-        console.error('Failed to fetch meetups', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchMeetups();
+    api.get('/meetups')
+      .then(({ data }) => setMeetups(Array.isArray(data) ? data : []))
+      .catch((err) => console.error('Failed to fetch meetups', err))
+      .finally(() => setLoading(false));
   }, []);
 
-  if (loading || settingsLoading) {
-    return (
-      <div className="ui-section">
-        <PageSkeleton />
-      </div>
-    );
-  }
-
-  const sections = Array.isArray(settings.meetup_sections) ? settings.meetup_sections : [];
+  const sections = (Array.isArray(settings.meetup_sections) ? settings.meetup_sections : []).filter((s) => s?.title);
+  const unassigned = meetups.filter((m) => !sections.some((s) => same(s.title, m.section)));
 
   return (
-    <div className="ui-section space-y-24">
-      {sections.map((section, idx) => {
-          if (!section) return null;
-          return (
-          <FadeIn direction="up" key={idx}>
-            <div className="space-y-12">
-              {/* Section Header */}
-              <div className={`flex flex-col ${section.image ? 'md:flex-row items-center gap-12' : ''}`}>
-                <div className={`${section.image ? 'md:w-1/2 text-left' : 'w-full'}`}>
-                  <SectionTitle pill={section.pill} title={section.title} subtext={section.subtext} />
+    <div className="flex w-full flex-col overflow-x-clip">
+      <PageHero pill={c.pill} title={c.title} subtitle={c.subtitle} />
+      {loading || settingsLoading ? (
+        <Band><LoadingGrid count={3} /></Band>
+      ) : meetups.length === 0 ? (
+        <Band><div className="grid"><Empty>{c.emptyText}</Empty></div></Band>
+      ) : (
+        <>
+          {sections.map((section, idx) => {
+            const items = meetups.filter((m) => same(m.section, section.title));
+            return (
+              <Band key={idx} tone={idx % 2 ? 'blush' : 'white'}>
+                <div className={`mb-10 grid items-center gap-8 ${section.image ? 'lg:grid-cols-2' : ''}`}>
+                  <div className="min-w-0">
+                    <Pill>{section.pill}</Pill>
+                    <H2>{section.title}</H2>
+                    <Lead>{section.subtext}</Lead>
+                  </div>
+                  {section.image && <img src={section.image} alt="" className="max-h-[380px] w-full rounded-[32px] object-cover" />}
                 </div>
-                {section.image && (
-                  <div className="md:w-1/2">
-                    <img src={section.image} alt={section.title} className="w-full h-auto rounded-[3rem] shadow-2xl object-cover max-h-[450px]" />
-                  </div>
-                )}
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {items.length > 0 ? items.map((m) => <MeetupCard key={m._id} meetup={m} />) : <Empty>No events in {section.title} yet.</Empty>}
+                </div>
+              </Band>
+            );
+          })}
+          {unassigned.length > 0 && (
+            <Band tone={sections.length % 2 ? 'blush' : 'white'}>
+              {sections.length > 0 && <H2 className="mb-10">More events</H2>}
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {unassigned.map((m) => <MeetupCard key={m._id} meetup={m} />)}
               </div>
-
-              {/* Meetups belonging to this section */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {meetups.filter(m => m.section?.trim().toLowerCase() === section.title?.trim().toLowerCase()).length > 0 ? (
-                  meetups.filter(m => m.section?.trim().toLowerCase() === section.title?.trim().toLowerCase()).map((meetup, i) => (
-                    <FadeIn delay={i * 0.1} key={meetup._id}>
-                      <MeetupCard meetup={meetup} />
-                    </FadeIn>
-                  ))
-                ) : (
-                  <div className="col-span-full text-center text-text-secondary/50 py-10 border-2 border-dashed border-gray-100 rounded-3xl">
-                    No upcoming events for {section.title} yet.
-                  </div>
-                )}
-              </div>
-              
-              {idx < sections.length - 1 && <hr className="border-gray-100 mt-16" />}
-            </div>
-          </FadeIn>
-          );
-        })}
-
-      {/* Unassigned Meetups (if any) */}
-      {(meetups || []).filter(m => !m.section || !sections.find(s => s && s.title?.trim().toLowerCase() === m.section?.trim().toLowerCase())).length > 0 && (
-        <div className="space-y-12 pt-12 border-t border-gray-200">
-           <SectionTitle pill="Other" title="More Events" subtext="Explore more community gatherings." />
-           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-             {(meetups || []).filter(m => !m.section || !sections.find(s => s && s.title?.trim().toLowerCase() === m.section?.trim().toLowerCase())).map(meetup => (
-               <MeetupCard key={meetup._id} meetup={meetup} />
-             ))}
-           </div>
-        </div>
+            </Band>
+          )}
+        </>
       )}
     </div>
   );

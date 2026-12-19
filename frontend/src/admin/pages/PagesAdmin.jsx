@@ -1,140 +1,96 @@
-import { useEffect, useState, useCallback } from 'react';
-import api from '../../services/api';
-import Card from '../../components/Card';
-import Button from '../../components/Button';
+import { useState } from 'react';
 import { toast } from 'react-hot-toast';
+import api from '../../services/api';
+import Button from '../../components/Button';
+import useCollection, { freshStamp } from '../useCollection';
+import { refreshSettings } from '../../hooks/useSettings';
+import defaults from '../../content/defaults';
+import { AdminTitle, Panel, Input, EmptyRow, RowButton } from '../ui';
 
+const blank = { title: '', slug: '', content: '', isVisible: true };
+const toSlug = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// Extra pages, shown at /p/<slug>.
 const PagesAdmin = () => {
-  const [pages, setPages] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [editPage, setEditPage] = useState(null);
-  const [formData, setFormData] = useState({ title: '', slug: '', content: '', isVisible: true });
+  const { items, loading, save, remove } = useCollection('/pages', 'Page');
+  const [form, setForm] = useState(blank);
+  const [editing, setEditing] = useState(null);
+  const [slugTouched, setSlugTouched] = useState(false);
 
-  const fetchPages = useCallback(async () => {
-    try {
-      const { data } = await api.get('/pages');
-      setPages(data);
-    } catch (err) {
-      toast.error('Failed to fetch pages');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const reset = () => { setForm(blank); setEditing(null); setSlugTouched(false); };
 
-  useEffect(() => {
-    fetchPages();
-  }, [fetchPages]);
-
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (await save(editing, { ...form, slug: toSlug(form.slug) })) reset();
+  };
+
+  const edit = (p) => {
+    setEditing(p._id);
+    setSlugTouched(true);
+    setForm({ title: p.title, slug: p.slug, content: p.content, isVisible: p.isVisible !== false });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Add a link to this page at the end of the top menu.
+  const addToMenu = async (p) => {
     try {
-      if (editPage) {
-        await api.put(`/pages/${editPage._id}`, formData);
-        toast.success('Page updated');
-      } else {
-        await api.post('/pages', formData);
-        toast.success('Page created');
-      }
-      setFormData({ title: '', slug: '', content: '', isVisible: true });
-      setEditPage(null);
-      fetchPages();
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Error saving page');
+      const { data } = await api.get('/settings', { params: { t: freshStamp() } });
+      const nav = { ...defaults.nav, ...(data.nav || {}) };
+      const links = Array.isArray(nav.items) ? nav.items : defaults.nav.items;
+      const path = `/p/${p.slug}`;
+      if (links.some((i) => i.path === path)) { toast('This page is already in the menu'); return; }
+      await api.post('/settings', { key: 'nav', value: { ...nav, items: [...links, { label: p.title, path }] } });
+      refreshSettings();
+      toast.success('Added to the top menu');
+    } catch {
+      toast.error('Could not update the menu');
     }
   };
-
-  const handleDelete = async (id) => {
-    if (window.confirm('Delete this page?')) {
-      try {
-        await api.delete(`/pages/${id}`);
-        toast.success('Page deleted');
-        fetchPages();
-      } catch (err) {
-        toast.error('Delete failed');
-      }
-    }
-  };
-
-  if (loading) return <div className="p-8">Loading...</div>;
 
   return (
-    <div className="p-8 space-y-8">
-      <h2 className="text-3xl font-black text-text-primary">Custom Pages</h2>
-      
-      <Card>
-        <h3 className="text-xl font-bold mb-6 text-primary">{editPage ? 'Edit Page' : 'Create New Page'}</h3>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-bold mb-1">Title</label>
-              <input 
-                className="w-full border p-3 rounded-lg" 
-                value={formData.title}
-                onChange={e => setFormData({ ...formData, title: e.target.value })}
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-bold mb-1">Slug (e.g. about-us)</label>
-              <input 
-                className="w-full border p-3 rounded-lg" 
-                value={formData.slug}
-                onChange={e => setFormData({ ...formData, slug: e.target.value })}
-                required
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-sm font-bold mb-1">Content (Supports HTML)</label>
-            <textarea 
-              className="w-full border p-3 rounded-lg h-64 font-mono" 
-              value={formData.content}
-              onChange={e => setFormData({ ...formData, content: e.target.value })}
-              required
-              placeholder="<h1>Your Content Here</h1>"
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <input 
-              type="checkbox" 
-              checked={formData.isVisible}
-              onChange={e => setFormData({ ...formData, isVisible: e.target.checked })}
-            />
-            <label className="text-sm font-bold">Visible on site</label>
-          </div>
-          <div className="flex gap-4">
-            <Button type="submit">{editPage ? 'Update' : 'Create'} Page</Button>
-            {editPage && (
-              <Button type="button" className="bg-gray-500" onClick={() => {
-                setEditPage(null);
-                setFormData({ title: '', slug: '', content: '', isVisible: true });
-              }}>Cancel</Button>
-            )}
+    <div>
+      <AdminTitle title="Custom pages" text="Make new pages, such as an event or an offer. Each one gets its own link." />
+      <Panel title={editing ? `Edit ${form.title || 'page'}` : 'Make a new page'} className="mb-6">
+        <form onSubmit={submit} className="grid gap-4 md:grid-cols-2">
+          <Input label="Title" id="pg-title" required value={form.title}
+            onChange={(e) => setForm({ ...form, title: e.target.value, slug: slugTouched ? form.slug : toSlug(e.target.value) })} />
+          <Input label="Link name" id="pg-slug" required value={form.slug}
+            onChange={(e) => { setSlugTouched(true); setForm({ ...form, slug: e.target.value }); }}
+            hint={`The page will be at /p/${toSlug(form.slug) || 'link-name'}`} />
+          <label className="adm-label md:col-span-2">Content
+            <textarea className="adm-input min-h-[260px] font-mono text-sm" required value={form.content}
+              onChange={(e) => setForm({ ...form, content: e.target.value })}
+              placeholder={'<h2>Heading</h2>\n<p>Some text…</p>'} />
+            <span className="text-sm font-normal text-text-secondary">You can use HTML, e.g. &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;&lt;li&gt;, &lt;a href="…"&gt;, &lt;img src="…"&gt;.</span>
+          </label>
+          <label className="flex min-h-[44px] items-center gap-3 font-semibold text-text-primary md:col-span-2">
+            <input type="checkbox" checked={form.isVisible} onChange={(e) => setForm({ ...form, isVisible: e.target.checked })} /> Show on the website
+          </label>
+          <div className="flex flex-wrap gap-2 md:col-span-2">
+            <Button type="submit">{editing ? 'Save changes' : 'Make page'}</Button>
+            {editing && <Button variant="outline" onClick={reset}>Cancel</Button>}
           </div>
         </form>
-      </Card>
+      </Panel>
 
-      <Card>
-        <h3 className="text-xl font-bold mb-6">Existing Pages</h3>
-        <div className="divide-y">
-          {pages.map(page => (
-            <div key={page._id} className="py-4 flex justify-between items-center">
-              <div>
-                <div className="font-black text-text-primary">{page.title}</div>
-                <div className="text-sm text-text-secondary">/{page.slug}</div>
-              </div>
-              <div className="flex gap-2">
-                <Button className="h-10 px-4 bg-primary/10 !text-primary hover:bg-primary/20" onClick={() => {
-                  setEditPage(page);
-                  setFormData({ title: page.title, slug: page.slug, content: page.content, isVisible: page.isVisible });
-                }}>Edit</Button>
-                <Button className="h-10 px-4 bg-red-50 !text-red-500 hover:bg-red-100" onClick={() => handleDelete(page._id)}>Delete</Button>
-              </div>
-            </div>
-          ))}
-          {pages.length === 0 && <div className="py-8 text-center text-text-secondary italic">No custom pages yet.</div>}
-        </div>
-      </Card>
+      <Panel title={`All pages (${items.length})`}>
+        {loading ? <EmptyRow>Loading…</EmptyRow> : items.length === 0 ? <EmptyRow>No custom pages yet.</EmptyRow> : (
+          <ul className="divide-y divide-mnline">
+            {items.map((p) => (
+              <li key={p._id} className="flex flex-wrap items-center gap-2 py-3">
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold text-text-primary">{p.title} {p.isVisible === false && <span className="ml-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">Hidden</span>}</div>
+                  <div className="text-sm text-text-secondary">/p/{p.slug}</div>
+                </div>
+                <a href={`/p/${p.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center rounded-xl px-3 text-sm font-bold text-text-primary hover:bg-mnblush">View</a>
+                <RowButton onClick={() => addToMenu(p)}>Add to menu</RowButton>
+                <RowButton onClick={() => edit(p)}>Edit</RowButton>
+                <RowButton danger onClick={() => remove(p._id, p.title)}>Delete</RowButton>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 };

@@ -1,77 +1,80 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-import { useEffect, useState, useCallback } from 'react';
-import api from '../../services/api';
-import Card from '../../components/Card';
+import { useState } from 'react';
 import Button from '../../components/Button';
+import useCollection from '../useCollection';
+import { AdminTitle, Panel, Input, EmptyRow, RowButton } from '../ui';
 
+const blankPlan = { coins: '', price: '' };
+const blank = { appName: '', plans: [{ ...blankPlan }] };
+
+// Each app has its own list of coin plans.
 const RechargeAdmin = () => {
-  const [recharges, setRecharges] = useState([]);
-  const [formData, setFormData] = useState({ appName: '', price: 0, coins: 0 });
+  const { items, loading, save, remove } = useCollection('/recharge-plans', 'Recharge app');
+  const [form, setForm] = useState(blank);
+  const [editing, setEditing] = useState(null);
 
-  const fetchRecharges = useCallback(async () => {
-    try { const { data } = await api.get('/recharge-plans'); setRecharges(data); } 
-    catch (err) { console.error(err); }
-  }, []);
+  const setPlan = (i, k, v) => setForm({ ...form, plans: form.plans.map((p, j) => (j === i ? { ...p, [k]: v } : p)) });
 
-  useEffect(() => { fetchRecharges(); }, [fetchRecharges]);
-
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    try {
-      await api.post('/recharge-plans', {
-        appName: formData.appName,
-        plans: [{ price: formData.price, coins: formData.coins }]
-      });
-      setFormData({ appName: '', price: 0, coins: 0 });
-      fetchRecharges();
-    } catch (err) { console.error(err); }
+    const plans = form.plans
+      .filter((p) => p.coins !== '' && p.price !== '')
+      .map((p) => ({ coins: Number(p.coins), price: Number(p.price) }));
+    if (await save(editing, { appName: form.appName, plans })) { setForm(blank); setEditing(null); }
   };
 
-  const handleDelete = async (id) => {
-    if (window.confirm('Delete this App Plan group?')) {
-      try { await api.delete(`/recharge-plans/${id}`); fetchRecharges(); }
-      catch (err) { console.error(err); }
-    }
+  const edit = (a) => {
+    setEditing(a._id);
+    setForm({ appName: a.appName, plans: a.plans?.length ? a.plans.map((p) => ({ coins: p.coins, price: p.price })) : [{ ...blankPlan }] });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-text-primary mb-8">Manage Recharge Plans</h1>
-      <Card className="mb-8">
-        <h3 className="text-xl font-bold mb-4">Add New App Plan Group</h3>
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <input type="text" placeholder="App Name" required value={formData.appName} onChange={e => setFormData({...formData, appName: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="number" placeholder="Price ($)" required value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="number" placeholder="Coins Quantity" required value={formData.coins} onChange={e => setFormData({...formData, coins: e.target.value})} className="border p-3 rounded-lg" />
-          <div className="md:col-span-3">
-            <Button type="submit">Add Recharge Group</Button>
+      <AdminTitle title="Recharge plans" text="Coin plans shown on the Recharge page. Visitors order them on WhatsApp." />
+      <Panel title={editing ? `Edit ${form.appName || 'app'}` : 'Add an app with its plans'} className="mb-6">
+        <form onSubmit={submit} className="grid gap-4">
+          <Input label="App name" id="rc-app" required value={form.appName} onChange={(e) => setForm({ ...form, appName: e.target.value })} />
+          <div className="grid gap-2">
+            <div className="text-sm font-semibold text-text-primary">Plans</div>
+            {form.plans.map((p, i) => (
+              <div key={i} className="flex flex-wrap items-end gap-3 rounded-2xl bg-mnblush/50 p-3">
+                <Input label="Coins" id={`rc-coins-${i}`} type="number" min="1" required value={p.coins} onChange={(e) => setPlan(i, 'coins', e.target.value)} className="min-w-[120px] flex-1" />
+                <Input label="Price" id={`rc-price-${i}`} type="number" min="0" step="0.01" required value={p.price} onChange={(e) => setPlan(i, 'price', e.target.value)} className="min-w-[120px] flex-1" />
+                <RowButton danger disabled={form.plans.length === 1} onClick={() => setForm({ ...form, plans: form.plans.filter((_, j) => j !== i) })}>Remove</RowButton>
+              </div>
+            ))}
+            <button type="button" onClick={() => setForm({ ...form, plans: [...form.plans, { ...blankPlan }] })}
+              className="min-h-[44px] rounded-2xl border-2 border-dashed border-mnline font-semibold text-mnpink hover:border-mnpink">
+              + Add plan
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">{editing ? 'Save changes' : 'Add app'}</Button>
+            {editing && <Button variant="outline" onClick={() => { setEditing(null); setForm(blank); }}>Cancel</Button>}
           </div>
         </form>
-      </Card>
+      </Panel>
 
-      <Card>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b text-text-secondary">
-                <th className="p-4">App Name</th><th className="p-4">Total Plans</th><th className="p-4">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recharges.map(item => (
-                <tr key={item._id} className="border-b last:border-0 hover:bg-gray-50 transition-colors">
-                  <td className="p-4 font-medium">{item.appName}</td>
-                  <td className="p-4">{item.plans?.length || 0}</td>
-                  <td className="p-4">
-                    <button onClick={() => handleDelete(item._id)} className="text-red-500 font-semibold hover:text-red-700">Delete Group</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
+      <Panel title={`All apps (${items.length})`}>
+        {loading ? <EmptyRow>Loading…</EmptyRow> : items.length === 0 ? <EmptyRow>No recharge plans yet.</EmptyRow> : (
+          <ul className="divide-y divide-mnline">
+            {items.map((a) => (
+              <li key={a._id} className="flex flex-wrap items-center gap-3 py-3">
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold text-text-primary">{a.appName}</div>
+                  <div className="text-sm text-text-secondary">
+                    {(a.plans || []).map((p) => `${Number(p.coins).toLocaleString()} coins for ${p.price}`).join(' · ') || 'No plans'}
+                  </div>
+                </div>
+                <RowButton onClick={() => edit(a)}>Edit</RowButton>
+                <RowButton danger onClick={() => remove(a._id, a.appName)}>Delete</RowButton>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 };
+
 export default RechargeAdmin;

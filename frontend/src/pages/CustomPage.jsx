@@ -1,38 +1,38 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
+import { PageHero, Band, LoadingGrid, btnMain } from '../components/ui';
 
+// Pages made in Admin → Pages, shown at /p/<slug>.
 const CustomPage = () => {
   const { slug } = useParams();
-  const [page, setPage] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [state, setState] = useState({ slug: null, page: null });
 
   useEffect(() => {
-    const fetchPage = async () => {
-      try {
-        const { data } = await api.get(`/pages/slug/${slug}`);
-        setPage(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchPage();
+    let live = true;
+    api.get(`/pages/slug/${slug}`)
+      .then(({ data }) => live && setState({ slug, page: data }))
+      .catch(() => live && setState({ slug, page: null }));
+    return () => { live = false; };
   }, [slug]);
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center font-bold text-primary">Loading...</div>;
-  if (!page) return <div className="min-h-screen flex items-center justify-center font-bold text-red-500 text-2xl tracking-tighter uppercase">404 - Page Not Found</div>;
+  if (state.slug !== slug) return <Band><LoadingGrid count={1} className="" h="h-96" /></Band>;
+
+  const { page } = state;
+  if (!page || page.isVisible === false) {
+    return (
+      <PageHero pill="404" title="Page not found" subtitle="This page does not exist or has been hidden.">
+        <Link to="/" className={`${btnMain} mt-8`}>Back to home</Link>
+      </PageHero>
+    );
+  }
 
   return (
-    <div className="min-h-screen pt-32 pb-20">
-      <div className="max-w-4xl mx-auto px-4 md:px-8">
-        <h1 className="text-5xl md:text-7xl font-black text-text-primary mb-12 tracking-tighter leading-none">{page.title}</h1>
-        <div 
-          className="prose prose-xl max-w-none text-text-secondary leading-relaxed"
-          dangerouslySetInnerHTML={{ __html: page.content }}
-        />
-      </div>
+    <div className="flex w-full flex-col overflow-x-clip">
+      <PageHero title={page.title} />
+      <Band>
+        <div className="mn-prose max-w-3xl" dangerouslySetInnerHTML={{ __html: page.content }} />
+      </Band>
     </div>
   );
 };

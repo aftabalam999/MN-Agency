@@ -1,113 +1,85 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import Button from './Button';
-import useSettings from '../hooks/useSettings';
-
-const navItems = [
-  { name: 'Home', path: '/' },
-  { name: 'Hosts', path: '/hosts' },
-  { name: 'Services', path: '/services' },
-  { name: 'Recharge', path: '/recharge' },
-  { name: 'About', path: '/about' },
-  { name: 'Meetup', path: '/meetup' },
-  { name: 'Contact', path: '/contact' },
-];
+import useContent from '../hooks/useContent';
+import { SmartLink } from './ui';
+import Logo from './Logo';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const { settings } = useSettings();
-  const name1 = settings.global?.name1 || "MN";
-  const name2 = settings.global?.name2 || "Agency";
+  const { content: nav, global } = useContent('nav');
+  const items = (nav.items || []).filter((i) => i?.label);
 
-  // Close menu when route changes
-  useEffect(() => {
+  // Close the mobile menu after moving to another page.
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname);
     setIsOpen(false);
-  }, [location]);
+  }
 
-  // Prevent scroll when menu is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => { document.body.style.overflow = 'unset'; };
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
+  const linkClass = ({ isActive }) =>
+    `rounded-xl px-3 py-2 text-[15px] font-semibold transition ${isActive ? 'bg-white text-mnpink' : 'text-text-secondary hover:bg-white/70 hover:text-text-primary'}`;
+
+  const renderItem = (item, cls) =>
+    /^https?:/.test(item.path) ? (
+      <a key={item.label} href={item.path} target="_blank" rel="noopener noreferrer" className={cls({ isActive: false })}>{item.label}</a>
+    ) : (
+      <NavLink key={item.label} to={item.path || '/'} end={item.path === '/'} className={cls}>{item.label}</NavLink>
+    );
+
   return (
-    <nav className="sticky top-0 z-[100] bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
-        <Link to="/" className="text-3xl font-black text-primary tracking-tighter z-[110]">
-          {name1}<span className="text-text-primary">{name2}</span>.
-        </Link>
+    <header className="sticky top-0 z-[100] border-b border-mnline bg-[#fff0f7]/90 backdrop-blur-md">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 md:px-8" aria-label="Main">
+        <Logo global={global} />
 
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex gap-10 items-center">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              className={({ isActive }) => `text-sm font-bold transition-all ${isActive ? 'text-primary' : 'text-text-secondary hover:text-text-primary hover:scale-105'}`}
-            >
-              {item.name}
-            </NavLink>
-          ))}
-          <div className="h-6 w-[1px] bg-gray-200 mx-2" />
-          <Link to="/admin/login" className="text-sm font-bold text-text-primary hover:text-primary transition-colors">Sign In</Link>
-          <Link to="/contact">
-            <Button className="h-12 px-8">Join Now</Button>
-          </Link>
+        <div className="hidden items-center gap-1 lg:flex">
+          {items.map((item) => renderItem(item, linkClass))}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="lg:hidden p-2 text-text-primary hover:text-primary transition-colors z-[110]"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle Menu"
-        >
-          {isOpen ? (
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16m-7 6h7" />
-            </svg>
+        <div className="hidden items-center gap-3 lg:flex">
+          {nav.showSignIn && <Link to="/admin/login" className="text-sm font-semibold text-text-secondary hover:text-text-primary">Sign in</Link>}
+          {nav.ctaText && (
+            <SmartLink to={nav.ctaLink} className="inline-flex min-h-[44px] items-center rounded-xl bg-gradient-to-r from-mnpink to-mnorange px-5 font-bold text-white">
+              {nav.ctaText}
+            </SmartLink>
           )}
+        </div>
+
+        <button
+          className="grid h-11 w-11 place-items-center rounded-xl text-text-primary hover:bg-white lg:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+        >
+          <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" viewBox="0 0 24 24">
+            {isOpen ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+          </svg>
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Menu Overlay */}
-      <div className={`fixed inset-0 bg-white z-[105] lg:hidden transition-all duration-500 ease-in-out ${isOpen ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-full'}`}>
-        <div className="flex flex-col h-full pt-32 pb-10 px-8">
-          <div className="flex flex-col gap-6 text-center bg-white rounded-2xl p-4">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                className={({ isActive }) => `text-3xl font-black transition-all ${isActive ? 'text-primary' : 'text-text-primary hover:text-primary'}`}
-              >
-                {item.name}
-              </NavLink>
-            ))}
-          </div>
-
-          <div className="mt-auto flex flex-col gap-6 bg-white rounded-2xl">
-            <div className="h-[1px] w-full bg-gray-100" />
-            <Link
-              to="/admin/login"
-              className="text-xl font-bold text-center text-text-primary hover:text-primary transition-colors"
-            >
-              Sign In to Admin
-            </Link>
-            <Link to="/contact">
-              <Button className="w-full h-16 text-xl">Join Now</Button>
-            </Link>
+      {isOpen && (
+        <div className="fixed inset-x-0 bottom-0 top-[72px] z-[105] overflow-y-auto bg-white lg:hidden">
+          <div className="flex min-h-full flex-col gap-2 p-4">
+            {items.map((item) =>
+              renderItem(item, ({ isActive }) => `rounded-2xl px-4 py-3.5 text-xl font-bold ${isActive ? 'bg-mnblush text-mnpink' : 'text-text-primary'}`),
+            )}
+            <div className="mt-auto grid gap-3 pt-6">
+              {nav.ctaText && (
+                <SmartLink to={nav.ctaLink} className="inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-gradient-to-r from-mnpink to-mnorange text-lg font-bold text-white">
+                  {nav.ctaText}
+                </SmartLink>
+              )}
+              {nav.showSignIn && <Link to="/admin/login" className="py-3 text-center font-semibold text-text-secondary">Sign in to admin</Link>}
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 };
 

@@ -19,6 +19,13 @@ const fetchSettingsOnce = () => {
   return _settingsPromise;
 };
 
+// Forget the cached settings so the next page load fetches fresh ones
+// (called after the admin saves content).
+export const refreshSettings = () => {
+  _settingsCache = null;
+  _settingsPromise = null;
+};
+
 const useSettings = () => {
   const [settings, setSettings] = useState(_settingsCache || {});
   const [loading, setLoading] = useState(!_settingsCache);

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import api from '../services/api';
 import toast from 'react-hot-toast';
 
-const ImageUploader = ({ value, onChange, placeholder = "Image URL" }) => {
+const ImageUploader = ({ value, onChange, placeholder = "Image URL", required = true, id }) => {
   const [uploading, setUploading] = useState(false);
 
   const handleFileChange = async (e) => {
@@ -30,17 +30,18 @@ const ImageUploader = ({ value, onChange, placeholder = "Image URL" }) => {
     <div className="flex gap-2 w-full">
       <input 
         type="text" 
+        id={id}
         placeholder={placeholder} 
-        required 
-        value={value} 
+        required={required}
+        value={value || ''} 
         onChange={e => onChange(e.target.value)} 
-        className="border p-3 rounded-lg flex-1 min-w-0" 
+        className="adm-input flex-1 min-w-0" 
       />
-      <div className="relative border p-3 rounded-lg bg-gray-50 hover:bg-gray-100 cursor-pointer flex items-center justify-center min-w-[120px] transition-colors">
+      <div className="relative flex min-w-[120px] cursor-pointer items-center justify-center rounded-xl border-2 border-mnline bg-mnblush px-3 transition-colors hover:border-mnpink">
         {uploading ? (
           <span className="text-sm font-semibold text-gray-500">Uploading...</span>
         ) : (
-          <span className="text-sm font-semibold text-primary">Upload File</span>
+          <span className="text-sm font-bold text-mnpink">Upload</span>
         )}
         <input 
           type="file" 

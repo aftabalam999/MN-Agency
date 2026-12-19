@@ -1,53 +1,72 @@
-import { Link } from 'react-router-dom';
-import useSettings from '../hooks/useSettings';
+import useContent, { waLink } from '../hooks/useContent';
+import { SmartLink, WhatsAppIcon, MailIcon } from './ui';
+import Logo from './Logo';
+
+const socialIcons = {
+  facebook: 'M9 8H6v4h3v12h5V12h3.64L18 8h-4V6.33C14 5.38 14.19 5 15.12 5H18V0h-3.81C10.6 0 9 1.58 9 4.62V8z',
+  instagram: 'M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z',
+  youtube: 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z',
+  tiktok: 'M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.35-2.49V9.66a5.69 5.69 0 0 0-.75-.05A5.73 5.73 0 0 0 4.13 15.3a5.73 5.73 0 0 0 5.73 5.7 5.73 5.73 0 0 0 5.73-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.29-1.48z',
+  twitter: 'M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z',
+  x: 'M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z',
+  telegram: 'M11.94 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.89 8.17-1.97 9.28c-.14.66-.53.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.29.29-.6.29l.21-3.04 5.55-5.02c.24-.21-.05-.33-.37-.12l-6.86 4.32-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.54-.2 1.01.13.83.93z',
+  linkedin: 'M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM8 19H5V8h3v11zM6.5 6.73a1.76 1.76 0 1 1 0-3.53 1.76 1.76 0 0 1 0 3.53zM20 19h-3v-5.6c0-3.37-4-3.11-4 0V19h-3V8h3v1.77c1.4-2.59 7-2.78 7 2.47V19z',
+};
 
 const Footer = () => {
-  const { settings } = useSettings();
-  const name1 = settings.global?.name1 || "MN";
-  const name2 = settings.global?.name2 || "Agency";
-
-  const defaultAbout = "MN Agency is one of the leading talent management platforms, dedicated to empowering creators and hosts. We provide professional support, strategic growth, and monetization opportunities for talent worldwide.";
+  const { content: footer, global } = useContent('footer');
+  const socials = (footer.socials || []).filter((s) => s?.url);
+  const links = (footer.links || []).filter((l) => l?.label);
+  const wa = waLink(global.whatsapp, `Hi ${global.owner}, I have a question about ${global.name1} ${global.name2}.`);
 
   return (
-    <footer className="w-full mt-auto relative bg-white pt-20">
-
-      {/* Curved Divider before Bottom Bar */}
-      <div className="relative h-20 w-full overflow-hidden -mb-[1px]">
-        <svg viewBox="0 0 1440 120" className="absolute bottom-0 w-full h-full" preserveAspectRatio="none">
-          <path fill="#ff2d87" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
-        </svg>
-      </div>
-
-      {/* Bottom Bar Section */}
-      <div className="bg-primary text-white py-8 relative">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-            <div className="flex items-center gap-5">
-              {[
-                { icon: 'twitter', path: '#', svg: "M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" },
-                { icon: 'facebook', path: '#', svg: "M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" },
-                { icon: 'linkedin', path: '#', svg: "M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" },
-                { icon: 'instagram', path: '#', svg: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" }
-              ].map((social) => (
-                <a key={social.icon} href={social.path} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/30 transition-all hover:-translate-y-1">
-                  <span className="sr-only">{social.icon}</span>
-                  <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24">
-                    <path d={social.svg} />
-                  </svg>
-                </a>
-              ))}
+    <footer className="mt-auto bg-[#1a0820] text-[#e9d6f0]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+        <div className="min-w-0">
+          <Logo global={global} light />
+          <p className="mt-4 max-w-md leading-relaxed text-[#c9b8d2]">{footer.about}</p>
+          {socials.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {socials.map((s) => {
+                const path = socialIcons[String(s.name).trim().toLowerCase()];
+                return (
+                  <a key={s.name + s.url} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}
+                    className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-mnpink">
+                    {path ? <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path} /></svg> : <span className="text-sm font-bold">{String(s.name).slice(0, 2)}</span>}
+                  </a>
+                );
+              })}
             </div>
-            <span className="text-sm font-bold opacity-80 tracking-tight">
-              © {new Date().getFullYear()} - All right reserved by MN Agency
-            </span>
-          </div>
+          )}
+        </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-sm font-bold opacity-80">
-            <Link to="/career" className="hover:opacity-100 transition-opacity whitespace-nowrap">Career</Link>
-            <Link to="/privacy-policy" className="hover:opacity-100 transition-opacity whitespace-nowrap">Privacy Policy</Link>
-            <Link to="/terms-conditions" className="hover:opacity-100 transition-opacity whitespace-nowrap">Terms & Conditions</Link>
-            <Link to="/help-support" className="hover:opacity-100 transition-opacity whitespace-nowrap">Help & Support</Link>
-          </div>
+        <div>
+          <h3 className="mb-4 font-bold text-white">Links</h3>
+          <ul className="grid gap-2.5">
+            {links.map((l) => (
+              <li key={l.label}><SmartLink to={l.path} className="hover:text-white">{l.label}</SmartLink></li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="mb-4 font-bold text-white">Contact</h3>
+          <ul className="grid gap-3">
+            {wa && (
+              <li><a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-white"><WhatsAppIcon className="h-5 w-5 flex-none text-[#25d366]" /> +{String(global.whatsapp).replace(/\D/g, '')}</a></li>
+            )}
+            {global.email && (
+              <li><a href={`mailto:${global.email}`} className="flex items-center gap-2.5 break-all hover:text-white"><MailIcon className="h-5 w-5 flex-none text-mnpink" /> {global.email}</a></li>
+            )}
+            {global.address && <li>{global.address}</li>}
+            {global.supportHours && <li className="text-[#c9b8d2]">{global.supportHours}</li>}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-sm text-[#a993b3] md:px-8">
+          <span>© {new Date().getFullYear()} {footer.copyright}</span>
+          {global.owner && <span>Owned by {global.owner}</span>}
         </div>
       </div>
     </footer>

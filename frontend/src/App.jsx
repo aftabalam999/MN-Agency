@@ -1,10 +1,9 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
 import { Toaster } from 'react-hot-toast';
 import PageSkeleton from './components/PageSkeleton';
 import Layout from './components/Layout';
 import AdminLayout from './admin/AdminLayout';
-import WhatsAppButton from './components/WhatsAppButton';
 
 // Public Lazy Imports
 const Home = lazy(() => import('./pages/Home'));
@@ -28,17 +27,15 @@ const ServicesAdmin = lazy(() => import('./admin/pages/ServicesAdmin'));
 const RechargeAdmin = lazy(() => import('./admin/pages/RechargeAdmin'));
 const MeetupsAdmin = lazy(() => import('./admin/pages/MeetupsAdmin'));
 const ContactsAdmin = lazy(() => import('./admin/pages/ContactsAdmin'));
-const SettingsAdmin = lazy(() => import('./admin/pages/SettingsAdmin'));
+const ContentAdmin = lazy(() => import('./admin/pages/ContentAdmin'));
 const PagesAdmin = lazy(() => import('./admin/pages/PagesAdmin'));
-const CareerAdmin = lazy(() => import('./admin/pages/CareerAdmin'));
 
 function App() {
   return (
     <>
       <Toaster position="top-right" toastOptions={{
-        style: { background: '#1F2937', color: '#fff', borderRadius: '12px', fontWeight: '500' }
+        style: { background: '#1a0820', color: '#fff', borderRadius: '14px', fontWeight: '600' }
       }} />
-      <WhatsAppButton />
       <Suspense fallback={<PageSkeleton />}>
         <Routes>
           {/* Public Facing Pages */}
@@ -55,6 +52,7 @@ function App() {
             <Route path="privacy-policy" element={<PrivacyPolicy />} />
             <Route path="help-support" element={<HelpSupport />} />
             <Route path="p/:slug" element={<CustomPage />} />
+            <Route path="*" element={<CustomPage />} />
           </Route>
 
           {/* Admin Protected Block */}
@@ -67,8 +65,9 @@ function App() {
             <Route path="recharge" element={<RechargeAdmin />} />
             <Route path="meetup" element={<MeetupsAdmin />} />
             <Route path="contacts" element={<ContactsAdmin />} />
-            <Route path="career" element={<CareerAdmin />} />
-            <Route path="settings" element={<SettingsAdmin />} />
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="career" element={<Navigate to="/admin/settings?section=career" replace />} />
+            <Route path="settings" element={<ContentAdmin />} />
             <Route path="pages" element={<PagesAdmin />} />
           </Route>
         </Routes>

@@ -1,78 +1,67 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-import { useEffect, useState, useCallback } from 'react';
-import api from '../../services/api';
-import Card from '../../components/Card';
-import Button from '../../components/Button';
+import { useState } from 'react';
 import ImageUploader from '../../components/ImageUploader';
+import Button from '../../components/Button';
+import useCollection from '../useCollection';
+import { AdminTitle, Panel, Input, EmptyRow, RowButton } from '../ui';
+
+const blank = { name: '', logo: '', agencyId: '', coinSellerId: '', joinLink: '' };
 
 const ServicesAdmin = () => {
-  const [services, setServices] = useState([]);
-  const [formData, setFormData] = useState({ name: '', logo: '', agencyId: '', coinSellerId: '', joinLink: '' });
+  const { items, loading, save, remove } = useCollection('/services', 'Service');
+  const [form, setForm] = useState(blank);
+  const [editing, setEditing] = useState(null);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  const fetchServices = useCallback(async () => {
-    try { const { data } = await api.get('/services'); setServices(data); } 
-    catch (err) { console.error(err); }
-  }, []);
-
-  useEffect(() => { fetchServices(); }, [fetchServices]);
-
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    try {
-      await api.post('/services', formData);
-      setFormData({ name: '', logo: '', agencyId: '', coinSellerId: '', joinLink: '' });
-      fetchServices();
-    } catch (err) { console.error(err); }
+    if (await save(editing, form)) { setForm(blank); setEditing(null); }
   };
 
-  const handleDelete = async (id) => {
-    if (window.confirm('Delete this service?')) {
-      try { await api.delete(`/services/${id}`); fetchServices(); }
-      catch (err) { console.error(err); }
-    }
+  const edit = (s) => {
+    setEditing(s._id);
+    setForm({ ...blank, ...s });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-text-primary mb-8">Manage Services</h1>
-      <Card className="mb-8">
-        <h3 className="text-xl font-bold mb-4">Add New Service</h3>
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input type="text" placeholder="App Name" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="border p-3 rounded-lg" />
-          <ImageUploader value={formData.logo} onChange={(url) => setFormData({...formData, logo: url})} placeholder="Logo URL" />
-          <input type="text" placeholder="Agency ID" required value={formData.agencyId} onChange={e => setFormData({...formData, agencyId: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="text" placeholder="Coin Seller ID" required value={formData.coinSellerId} onChange={e => setFormData({...formData, coinSellerId: e.target.value})} className="border p-3 rounded-lg" />
-          <input type="url" placeholder="Join Link URL" required value={formData.joinLink} onChange={e => setFormData({...formData, joinLink: e.target.value})} className="border p-3 rounded-lg md:col-span-2" />
-          <div className="md:col-span-2">
-            <Button type="submit">Add Service</Button>
+      <AdminTitle title="Services" text="Live-streaming apps shown on the Services page, with your agency IDs and join links." />
+      <Panel title={editing ? `Edit ${form.name || 'app'}` : 'Add an app'} className="mb-6">
+        <form onSubmit={submit} className="grid gap-4 md:grid-cols-2">
+          <Input label="App name" id="svc-name" required value={form.name} onChange={set('name')} />
+          <Input label="Join link" id="svc-link" type="url" required value={form.joinLink} onChange={set('joinLink')} placeholder="https://…" />
+          <div className="adm-label md:col-span-2">
+            <label htmlFor="svc-logo">Logo</label>
+            <ImageUploader id="svc-logo" value={form.logo} onChange={(url) => setForm({ ...form, logo: url })} placeholder="Paste a logo link or upload" />
+          </div>
+          <Input label="Agency ID" id="svc-agency" required value={form.agencyId} onChange={set('agencyId')} />
+          <Input label="Coin seller ID" id="svc-seller" required value={form.coinSellerId} onChange={set('coinSellerId')} />
+          <div className="flex flex-wrap gap-2 md:col-span-2">
+            <Button type="submit">{editing ? 'Save changes' : 'Add app'}</Button>
+            {editing && <Button variant="outline" onClick={() => { setEditing(null); setForm(blank); }}>Cancel</Button>}
           </div>
         </form>
-      </Card>
+      </Panel>
 
-      <Card>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b text-text-secondary">
-                <th className="p-4">App Name</th><th className="p-4">Agency ID</th><th className="p-4">Seller ID</th><th className="p-4">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {services.map(service => (
-                <tr key={service._id} className="border-b last:border-0 hover:bg-gray-50 transition-colors">
-                  <td className="p-4 font-medium">{service.name}</td>
-                  <td className="p-4">{service.agencyId}</td>
-                  <td className="p-4">{service.coinSellerId}</td>
-                  <td className="p-4">
-                    <button onClick={() => handleDelete(service._id)} className="text-red-500 font-semibold hover:text-red-700">Delete</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
+      <Panel title={`All apps (${items.length})`}>
+        {loading ? <EmptyRow>Loading…</EmptyRow> : items.length === 0 ? <EmptyRow>No apps yet. Add your first one above.</EmptyRow> : (
+          <ul className="divide-y divide-mnline">
+            {items.map((s) => (
+              <li key={s._id} className="flex flex-wrap items-center gap-3 py-3">
+                {s.logo ? <img src={s.logo} alt="" className="h-12 w-12 rounded-xl bg-mnblush object-contain p-1" /> : <span className="grid h-12 w-12 place-items-center rounded-xl bg-mnblush font-black text-mnpink">{s.name?.[0]}</span>}
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold text-text-primary">{s.name}</div>
+                  <div className="truncate text-sm text-text-secondary">Agency ID {s.agencyId} · Seller ID {s.coinSellerId}</div>
+                </div>
+                <RowButton onClick={() => edit(s)}>Edit</RowButton>
+                <RowButton danger onClick={() => remove(s._id, s.name)}>Delete</RowButton>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 };
+
 export default ServicesAdmin;
