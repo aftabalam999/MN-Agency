@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MN Agency</title>
+<meta name="claude:search" content="One-page website for MN Agency, a live-streaming host and agent agency owned by Akram. Visitors read the benefits of joining, browse a phone showcase of live stream, party room and PK show screens, and apply or contact the agency by WhatsApp or email. Bright pink and orange landing page in the style of a streaming app agency site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#170a1c);--ink:light-dark(#2a1f35,#f7eefa);--soft:light-dark(#6a6078,#c9b8d2);
+--pink:#ff2d87;--orange:#ff8a1f;--plum:light-dark(#3b0d4a,#2a0d36);
+--hero:light-dark(#ffe0ef,#2b0c33);--card:light-dark(#fff,#24122b);--line:light-dark(#eadff0,#3c2645);
+--c1:light-dark(#ffe2f2,#3a1530);--c2:light-dark(#fff4dc,#3a2a12);--c3:light-dark(#e2fff0,#123327);--c4:light-dark(#e2f4ff,#122a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:800}
+.band{padding-block:clamp(44px,6vw,90px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;border:0;font:600 16px Poppins,sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.main{background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;box-shadow:0 10px 24px -10px #ff2d87aa}
+.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--hero) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;font-size:15px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--soft)}
+.links a:hover,.links a.on{color:var(--ink);background:var(--card)}
+
+/* hero */
+.hero{background:radial-gradient(60% 80% at 85% 30%,#ff8a1f55,transparent 70%),radial-gradient(50% 70% at 10% 90%,#ff2d8744,transparent 70%),var(--hero)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+.hero h1 span{display:block;font-size:.5em;font-weight:600;color:var(--soft);margin-top:12px}
+.hero p{font-size:17px;color:var(--soft);max-width:34em;margin:20px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.owner{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:15px;color:var(--soft)}
+.owner i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff;font-style:normal;font-weight:700}
+.owner strong{color:var(--ink)}
+.stage{position:relative;display:flex;justify-content:center;padding:10px 0}
+
+/* phone */
+.phone{width:min(290px,78vw);aspect-ratio:9/18.5;border-radius:38px;background:#111;padding:10px;box-shadow:0 40px 70px -30px #3b0d4a99,inset 0 0 0 2px #333;position:relative}
+.phone::before{content:"";position:absolute;top:16px;left:50%;translate:-50% 0;width:34%;height:20px;border-radius:12px;background:#000;z-index:3}
+.screen{height:100%;border-radius:30px;overflow:hidden;position:relative;color:#fff;font-size:12px}
+.side{position:absolute;width:min(210px,52vw);aspect-ratio:9/18.5;border-radius:30px;background:#111;padding:8px;opacity:.7;top:50%;translate:0 -50%}
+.side.l{left:0;rotate:-8deg}.side.r{right:0;rotate:8deg}
+.side .screen{border-radius:24px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+
+/* benefits */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;margin-top:36px}
+.ben{border-radius:22px;padding:26px 24px;background:var(--c1)}
+.ben:nth-child(2){background:var(--c2)}.ben:nth-child(3){background:var(--c3)}.ben:nth-child(4){background:var(--c4)}
+.ben svg{width:48px;height:48px;margin-bottom:16px}
+.ben h3{font-size:20px;margin-bottom:8px}
+.ben p{margin:0;color:var(--soft)}
+.lead{color:var(--soft);max-width:40em;margin:12px 0 0;font-size:17px}
+
+/* discover */
+.disc{background:var(--plum);color:#fff}
+.disc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.disc .lead{color:#e9d6f0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 18px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #ffffff44;background:transparent;color:#fff;font:600 15px Poppins,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(90deg,var(--pink),var(--orange));border-color:transparent}
+#tabtext{color:#e9d6f0;min-height:3.2em;margin:0}
+@media(max-width:860px){.disc .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin-top:36px;counter-reset:s}
+.step{border:1.5px solid var(--line);border-radius:22px;padding:24px;background:var(--card);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;font-weight:800;font-size:18px;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{margin:0;color:var(--soft)}
+
+/* about */
+.about{background:var(--hero)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pcard{background:var(--card);border-radius:28px;padding:30px;text-align:center;box-shadow:0 30px 60px -40px #3b0d4a88}
+.pcard .av{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 0 0 6px var(--card),0 0 0 9px #ff2d8755}
+.pcard h3{font-size:24px}.pcard p{margin:4px 0 0;color:var(--soft)}
+.about p.body{font-size:17px;color:var(--soft);margin:16px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.facts li{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500;font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);align-items:start;margin-top:32px}
+form{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{font:16px Poppins,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+#out{margin:0;font-size:15px;color:var(--soft)}
+#out a{color:var(--pink);font-weight:600}
+.ways{display:grid;gap:14px}
+.way{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);text-decoration:none}
+.way svg{width:44px;height:44px;flex:none}
+.way b{display:block;font-size:17px}.way span{color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--soft);margin:4px 0 0}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:#1a0820;color:#e9d6f0;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+footer .logo{color:#fff;margin:0}
+.fl{display:flex;flex-wrap:wrap;gap:6px 22px}
+.fl a{text-decoration:none;color:#e9d6f0;font-size:15px}
+.fl a:hover{color:#fff}
+footer small{display:block;width:100%;color:#a993b3;font-size:13px}
+dialog{border:0;border-radius:22px;max-width:min(640px,92vw);padding:28px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog h3{font-size:24px;margin-bottom:10px}
+dialog p{color:var(--soft)}
+
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-120px);opacity:0}}
+@keyframes pulse{50%{opacity:.55}}
+.heart{position:absolute;right:14px;bottom:70px;animation:up 2.6s linear infinite}
+.heart:nth-of-type(2){animation-delay:.9s;right:24px}.heart:nth-of-type(3){animation-delay:1.7s;right:10px}
+.live{animation:pulse 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+<nav aria-label="Main">
+  <a class="logo" href="#home"><b>MN</b>MN Agency</a>
+  <div class="links">
+    <a href="#home" class="on">Home</a>
+    <a href="#agency">Agency</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact us</a>
+  </div>
+</nav>
+</header>
+
+<main>
+<section class="band hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Become a live host with MN Agency<span>Stream, earn and grow with a team behind you</span></h1>
+      <p>We help new and experienced hosts start streaming, reach their targets and get paid on time. Agents who build their own team earn commission on everything their hosts and sub-agents bring in.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a2 2 0 0 0 3-3"/><path d="M14 14l2.5 2.5a2 2 0 0 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a2 2 0 0 1-3-3l2.8-2.8a5 5 0 0 1 6.4-.6l.5.3"/><path d="M21 3l1 11h-2M3 3L2 14l6.5 6.5a2 2 0 0 0 3-3M3 4h8"/></svg>
+          Join MN Agency
+        </a>
+        <a class="btn ghost" id="wa-hero" href="#contact">Chat on WhatsApp</a>
+      </div>
+      <div class="owner"><i>A</i><div>Owned and managed by <strong>Akram</strong><br>Replies personally to every new host</div></div>
+    </div>
+    <div class="stage" aria-label="Phone showing a live stream">
+      <div class="side l"><div class="screen" data-scr="party"></div></div>
+      <div class="side r"><div class="screen" data-scr="pk"></div></div>
+      <div class="phone" style="z-index:2"><div class="screen" data-scr="live"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="agency">
+  <div class="wrap">
+    <h2>Why hosts join MN Agency</h2>
+    <p class="lead">Everything you need to turn your live streams into a steady income.</p>
+    <div class="grid4" id="bens"></div>
+  </div>
+</section>
+
+<section class="band disc" id="discover">
+  <div class="wrap">
+    <div>
+      <h2>Discover what you can host</h2>
+      <p class="lead">Pick the format that suits you. Many of our hosts mix all three in one week.</p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <p id="tabtext" aria-live="polite"></p>
+    </div>
+    <div class="stage"><div class="phone"><div class="screen" id="tabscreen"></div></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Start in three steps</h2>
+    <div class="steps">
+      <div class="step"><h3>Apply</h3><p>Fill in the short form below or message us on WhatsApp with your name and app ID.</p></div>
+      <div class="step"><h3>Get set up</h3><p>Akram's team adds you to MN Agency, explains the targets and gives you streaming tips.</p></div>
+      <div class="step"><h3>Go live and earn</h3><p>Stream on your own schedule, hit your targets and withdraw your earnings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="pcard">
+      <div class="av">A</div>
+      <h3>Akram</h3>
+      <p>Owner, MN Agency</p>
+    </div>
+    <div>
+      <h2>About MN Agency</h2>
+      <p class="body">MN Agency is a live-streaming agency for hosts and agents. We bring people together who love to talk, sing, play games and entertain, and we give them the support to make it a real income. Whether you are going live for the first time or already have fans, we help you grow, stay safe and get paid fairly.</p>
+      <p class="body">The agency is owned and run by Akram, who looks after every host personally.</p>
+      <ul class="facts">
+        <li>Hosts and agents welcome</li>
+        <li>Support in your language</li>
+        <li>Help every day of the week</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap" style="display:block;margin:0 auto">
+    <h2>Contact us</h2>
+    <p class="lead">Tell us a little about you and we will get back to you on WhatsApp.</p>
+  </div>
+  <div class="wrap">
+    <form id="apply" novalidate>
+      <div class="two">
+        <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label>WhatsApp number<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="two">
+        <label>Country<input id="f-country" name="country" autocomplete="country-name"></label>
+        <label>App user ID<input id="f-appid" name="appid"></label>
+      </div>
+      <label>I want to join as
+        <select id="f-role" name="role"><option>Host</option><option>Agent</option><option>Host and agent</option></select>
+      </label>
+      <button class="btn main" type="submit">Send on WhatsApp</button>
+      <p id="out" aria-live="polite"></p>
+    </form>
+    <div class="ways">
+      <a class="way" id="wa-link" href="#">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" d="M16 7a9 9 0 0 0-7.8 13.5L7 25l4.6-1.2A9 9 0 1 0 16 7zm0 16.4a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.7.7.7-2.7-.2-.3A7.4 7.4 0 1 1 16 23.4zm4-5.5c-.2-.1-1.3-.7-1.5-.7s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9 4.4 4.4 0 0 0 .9 2.3 10 10 0 0 0 3.8 3.4c1.4.6 2 .6 2.7.5a2.3 2.3 0 0 0 1.5-1.1 1.9 1.9 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z"/></svg>
+        <div><b>Inquire on WhatsApp</b><span id="wa-num"></span></div>
+      </a>
+      <a class="way" id="mail-link" href="#">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ff2d87"/><rect x="8" y="10" width="16" height="12" rx="2" fill="#fff"/><path d="M8.5 11l7.5 6 7.5-6" fill="none" stroke="#ff2d87" stroke-width="1.6"/></svg>
+        <div><b>Mail us</b><span id="mail-txt"></span></div>
+      </a>
+      <p class="note">The phone number and email shown are samples. Put MN Agency's real ones in the settings at the top of the page script.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home"><b>MN</b>MN Agency</a>
+    <div class="fl" id="fl">
+      <a href="#terms" data-doc="terms">Terms &amp; Conditions</a>
+      <a href="#privacy" data-doc="privacy">Privacy Policy</a>
+      <a href="#safety" data-doc="safety">Child Safety Policy</a>
+      <a href="#about">About MN Agency</a>
+    </div>
+    <small>© <span id="yr"></span> MN Agency. Owned by Akram. All rights reserved.</small>
+  </div>
+</footer>
+
+<dialog id="doc"><h3 id="doc-h"></h3><div id="doc-b"></div><button class="btn main" id="doc-x">Close</button></dialog>
+
+<script>
+{
+/* ---------- Settings: change these to MN Agency's real details ---------- */
+const CONFIG = {
+  whatsapp: "15555550123",          // country code + number, digits only
+  whatsappShown: "+1 555 555 0123",
+  email: "hello@mnagency.example"
+};
+
+const $ = id => document.getElementById(id);
+const wa = text => "https://wa.me/" + CONFIG.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+
+$("wa-num").textContent = CONFIG.whatsappShown;
+$("mail-txt").textContent = CONFIG.email;
+$("wa-link").href = wa("Hi Akram, I want to join MN Agency.");
+$("wa-hero").href = wa("Hi Akram, I want to join MN Agency.");
+$("mail-link").href = "mailto:" + CONFIG.email;
+$("yr").textContent = new Date().getFullYear();
+
+/* ---------- Benefits ---------- */
+const ico = {
+  salary:'<svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="26" rx="6" fill="#ff2d87"/><circle cx="24" cy="25" r="7" fill="#fff"/><path d="M24 21v8M21.5 23h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="#ff2d87" stroke-width="1.6" fill="none"/></svg>',
+  wallet:'<svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="28" rx="6" fill="#ff8a1f"/><rect x="28" y="20" width="15" height="10" rx="4" fill="#fff"/><circle cx="34" cy="25" r="2.2" fill="#ff8a1f"/></svg>',
+  gift:'<svg viewBox="0 0 48 48"><rect x="7" y="20" width="34" height="22" rx="4" fill="#12b886"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#0ca678"/><rect x="21" y="14" width="6" height="28" fill="#fff"/><path d="M24 14c-3-7-11-7-10-2 1 3 7 2 10 2 3 0 9 1 10-2 1-5-7-5-10 2z" fill="#0ca678"/></svg>',
+  chart:'<svg viewBox="0 0 48 48"><rect x="6" y="28" width="8" height="14" rx="2" fill="#228be6"/><rect x="20" y="19" width="8" height="23" rx="2" fill="#228be6"/><rect x="34" y="9" width="8" height="33" rx="2" fill="#228be6"/><path d="M8 22l13-9 8 5 13-11" stroke="#1971c2" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+};
+const bens = [
+  ["salary","Fixed salary packages","Top hosts can qualify for a fixed monthly salary on top of their gifts and rewards."],
+  ["wallet","Withdraw by yourself","Cash out your earnings through your local bank, e-wallet or other supported payment methods."],
+  ["gift","Lots of rewards","Free target rewards, events and bonuses make it easier to earn more every week."],
+  ["chart","High agent commission","Agents earn commission on the total income of the hosts and sub-agents in their team."]
+];
+$("bens").innerHTML = bens.map(([i,h,p]) => `<div class="ben">${ico[i]}<h3>${h}</h3><p>${p}</p></div>`).join("");
+
+/* ---------- Phone screens (drawn, no photos) ---------- */
+const host = (hue, size=1) => `<svg viewBox="0 0 120 140" style="width:${70*size}%;display:block;margin:auto">
+  <defs><linearGradient id="h${hue}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 32%)"/><stop offset="1" stop-color="hsl(${hue} 80% 18%)"/></linearGradient></defs>
+  <path d="M20 140c2-30 18-44 40-44s38 14 40 44z" fill="hsl(${hue} 75% 58%)"/>
+  <path d="M30 62c0-26 12-40 30-40s30 14 30 40c0 22-6 40-8 48H38c-2-8-8-26-8-48z" fill="url(#h${hue})"/>
+  <ellipse cx="60" cy="60" rx="20" ry="24" fill="#f2c3a3"/>
+  <path d="M40 54c4-16 36-18 40 0-6-8-32-8-40 0z" fill="url(#h${hue})"/>
+  <circle cx="52" cy="60" r="2.4" fill="#2a1f35"/><circle cx="68" cy="60" r="2.4" fill="#2a1f35"/>
+  <path d="M54 71q6 5 12 0" stroke="#c2185b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M52 92h16v8H52z" fill="#f2c3a3"/></svg>`;
+const heart = c => `<svg class="heart" width="22" height="22" viewBox="0 0 24 24"><path fill="${c}" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>`;
+const top = (title) => `<div style="position:absolute;inset:0 0 auto;padding:38px 12px 0;display:flex;justify-content:space-between;align-items:center;z-index:2">
+  <span style="background:#0006;border-radius:99px;padding:3px 10px 3px 4px;display:flex;gap:6px;align-items:center"><b style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ff2d87,#ff8a1f);display:inline-block"></b>${title}</span>
+  <span class="live" style="background:#ff2d87;border-radius:6px;padding:2px 8px;font-weight:700">LIVE</span></div>`;
+const chat = lines => `<div style="position:absolute;left:10px;bottom:56px;display:grid;gap:5px;max-width:72%">${lines.map(l=>`<span style="background:#0007;border-radius:10px;padding:4px 8px;line-height:1.3">${l}</span>`).join("")}</div>`;
+const bar = `<div style="position:absolute;left:10px;right:10px;bottom:14px;display:flex;gap:8px;align-items:center"><span style="flex:1;background:#0007;border-radius:99px;padding:7px 12px;color:#ddd">Say hi…</span><b style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ff2d87,#ff8a1f);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#fff" d="M4 10h16v3H4zM5 13h14v8H5z"/><path fill="#ff2d87" d="M11 10h2v11h-2z"/></svg></b></div>`;
+
+const screens = {
+  live: () => `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#ff6fb0,#7b1fa2 70%,#2a0d36)"></div>
+    ${top("Sana · 2.4k")}
+    <div style="position:absolute;inset:60px 0 0">${host(320,1.05)}</div>
+    ${chat(["<b>Riya:</b> Your voice is so good!","<b>Imran</b> sent a rose","<b>Zara:</b> Hello from Dubai"])}
+    ${heart("#ff4d8d")}${heart("#ffb703")}${heart("#ff2d87")}${bar}`,
+  party: () => `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#ff8a1f,#c2185b 60%,#3b0d4a)"></div>
+    ${top("Party room · 18")}
+    <div style="position:absolute;inset:78px 10px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px">
+      ${[20,200,300,160,340,40,260,100,0].map((h,i)=>`<div style="text-align:center"><div style="aspect-ratio:1;border-radius:50%;background:hsl(${h} 70% 55%);border:2px solid ${i%3?'#fff8':'#ffd43b'};overflow:hidden;display:flex;align-items:flex-end">${host(h,1.25)}</div><span style="font-size:10px">Seat ${i+1}</span></div>`).join("")}
+    </div>
+    ${chat(["<b>Host:</b> Next song request?","<b>Aman</b> joined the room"])}${bar}`,
+  pk: () => `<div style="position:absolute;inset:0;background:#1a0820"></div>
+    ${top("PK battle")}
+    <div style="position:absolute;inset:68px 0 auto;display:grid;grid-template-columns:1fr 1fr;height:52%">
+      <div style="background:linear-gradient(180deg,#ff2d87,#7b1fa2);display:flex;align-items:flex-end">${host(330,1.3)}</div>
+      <div style="background:linear-gradient(180deg,#2f9bff,#1b3a8a);display:flex;align-items:flex-end">${host(220,1.3)}</div>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:calc(68px + 52%);display:flex;height:22px;font-weight:700;font-size:11px">
+      <span style="width:62%;background:#ff2d87;padding:3px 8px">12,480</span><span style="flex:1;background:#2f9bff;padding:3px 8px;text-align:right">7,650</span></div>
+    <div style="position:absolute;left:50%;top:calc(68px + 26%);translate:-50% -50%;background:linear-gradient(135deg,#ff8a1f,#ff2d87);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;font-weight:800;font-size:15px;border:3px solid #fff">VS</div>
+    ${chat(["<b>Team pink</b> is ahead!","02:41 left"])}${bar}`
+};
+document.querySelectorAll("[data-scr]").forEach(s => s.innerHTML = screens[s.dataset.scr]());
+
+/* ---------- Discover tabs ---------- */
+const tabs = [
+  ["live","Live Stream","Go live on your own. Chat with fans, sing, talk or share your day, and receive gifts that turn into earnings."],
+  ["party","Party Room","Host a voice and video room with up to nine guests. Great for music nights, games and making new friends."],
+  ["pk","PK Show","Challenge another host to a timed gift battle. Fans cheer with gifts and the winner gets bonus rewards."]
+];
+let cur = 0;
+const show = i => {
+  cur = i;
+  $("tabs").querySelectorAll("button").forEach((b,j) => {b.setAttribute("aria-selected", j===i); b.tabIndex = j===i ? 0 : -1;});
+  $("tabtext").textContent = tabs[i][2];
+  $("tabscreen").innerHTML = screens[tabs[i][0]]();
+};
+$("tabs").innerHTML = tabs.map(([k,n],i) => `<button role="tab" id="tab-${k}" aria-selected="false">${n}</button>`).join("");
+$("tabs").querySelectorAll("button").forEach((b,i) => b.addEventListener("click", () => show(i)));
+$("tabs").addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    const n = (cur + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+    show(n); $("tabs").children[n].focus();
+  }
+});
+show(0);
+
+/* ---------- Nav highlight ---------- */
+const navObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), {rootMargin: "-45% 0px -50% 0px"});
+["home","agency","about","contact"].forEach(id => navObs.observe($(id)));
+
+/* ---------- Apply form -> WhatsApp ---------- */
+$("apply").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  if (!v("f-name") || !v("f-phone")) { $("out").textContent = "Please add your name and WhatsApp number."; return; }
+  const msg = `Hi Akram, I want to join MN Agency.\nName: ${v("f-name")}\nWhatsApp: ${v("f-phone")}\nCountry: ${v("f-country") || "-"}\nApp ID: ${v("f-appid") || "-"}\nJoining as: ${v("f-role")}`;
+  $("out").textContent = "";
+  const a = document.createElement("a");
+  a.href = wa(msg); a.textContent = "Open WhatsApp to send your details";
+  $("out").append("Your message is ready. ", a, ". Or send it to " + CONFIG.whatsappShown + ".");
+});
+
+/* ---------- Policy pages ---------- */
+const docs = {
+  terms: ["Terms & Conditions", ["By joining MN Agency you agree to follow the rules of the streaming app you host on, and to stream only content that is legal and respectful.","Earnings, salaries and commissions depend on the app's current policy and your targets. MN Agency will explain the terms that apply to you before you start.","MN Agency may remove a host or agent who breaks the app's rules or these terms."]],
+  privacy: ["Privacy Policy", ["We only ask for the details we need to add you to the agency: your name, contact number, country and app user ID.","We use these details to contact you and manage your account in the agency. We do not sell them.","Ask us at any time to see or delete the details we hold about you."]],
+  safety: ["Child Safety Policy", ["MN Agency accepts hosts and agents aged 18 and over only.","We have zero tolerance for any content that harms or sexualises children. Such content is reported to the app and to the authorities.","If you see anything that puts a child at risk, contact us straight away."]]
+};
+document.querySelectorAll("[data-doc]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const [h, ps] = docs[a.dataset.doc];
+  $("doc-h").textContent = h;
+  $("doc-b").innerHTML = ps.map(p => `<p>${p}</p>`).join("");
+  $("doc").showModal();
+}));
+$("doc-x").addEventListener("click", () => $("doc").close());
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
