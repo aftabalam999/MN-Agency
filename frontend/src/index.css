@@ -5,91 +5,120 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
 
   body {
-    @apply bg-background text-text-primary antialiased;
+    @apply bg-white font-sans text-text-primary antialiased;
+  }
+
+  /* Admin forms: plain inputs get the brand look without extra classes. */
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='color']),
+  select,
+  textarea {
+    @apply rounded-xl border-mnline bg-white text-base text-text-primary outline-none transition;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply border-mnpink ring-2 ring-mnpink/20;
+  }
+  input[type='checkbox'] {
+    @apply h-5 w-5 accent-mnpink;
+  }
+  :focus-visible {
+    outline-color: #ff8a1f;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-
-  /* Cards */
+  /* Cards (used across the admin panel) */
   .ui-card {
-    @apply bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-6 md:p-8 transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl;
+    @apply rounded-3xl bg-white p-6 ring-1 ring-mnline md:p-8;
   }
 
-  /* Buttons */
   .ui-button {
-    @apply inline-flex items-center justify-center bg-primary text-white rounded-full px-8 py-3.5 font-bold transition-all duration-300 ease-in-out hover:opacity-90 hover:shadow-lg active:scale-95;
+    @apply inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-mnpink to-mnorange px-6 py-3 font-bold text-white transition hover:opacity-95;
   }
 
   .ui-button-outline {
-    @apply inline-flex items-center justify-center bg-transparent text-primary border-2 border-primary rounded-full px-8 py-3.5 font-bold transition-all duration-300 ease-in-out hover:bg-primary hover:text-white active:scale-95;
+    @apply inline-flex items-center justify-center rounded-2xl border-2 border-mnline bg-white px-6 py-3 font-bold text-text-primary transition hover:border-mnpink;
   }
 
-  /* Section Styles */
   .ui-section {
-    @apply py-16 md:py-24 px-4 md:px-8 mx-auto w-full max-w-7xl;
+    @apply mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24;
   }
 
-  .ui-floating-card {
-    @apply bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/20 absolute;
-  }
-
-  .ui-glass {
-    @apply bg-white/10 backdrop-blur-lg border border-white/20;
-  }
-
-  /* Section Headings */
   .ui-section-header {
-    @apply flex flex-col items-center text-center mb-16;
+    @apply mb-12 flex flex-col items-start;
   }
 
   .ui-pill {
-    @apply bg-primary/10 text-primary px-6 py-2 rounded-full font-bold uppercase tracking-widest text-xs mb-6 inline-block;
+    @apply mb-5 inline-flex rounded-full bg-mnblush px-4 py-1.5 text-sm font-bold text-mnpink;
   }
 
   .ui-heading {
-    @apply text-4xl md:text-6xl font-black text-text-primary tracking-tight leading-tight;
+    @apply text-3xl font-black leading-tight tracking-tight text-text-primary md:text-5xl;
   }
 
   .ui-subtext {
-    @apply mt-6 text-text-secondary max-w-2xl text-lg md:text-xl leading-relaxed;
+    @apply mt-3 max-w-2xl text-lg leading-relaxed text-text-secondary;
+  }
+
+  /* Admin labels and inputs */
+  .adm-label {
+    @apply grid min-w-0 grid-cols-1 gap-1.5 text-sm font-semibold text-text-primary;
+  }
+  .adm-input {
+    @apply w-full min-w-0 border-2 px-3.5 py-2.5;
+  }
+
+  /* Content from Admin → Pages (HTML) */
+  .mn-prose {
+    @apply text-lg leading-relaxed text-text-secondary;
+  }
+  .mn-prose > * + * {
+    @apply mt-5;
+  }
+  .mn-prose h1,
+  .mn-prose h2 {
+    @apply mt-10 text-3xl font-black leading-tight text-text-primary;
+  }
+  .mn-prose h3 {
+    @apply mt-8 text-2xl font-black text-text-primary;
+  }
+  .mn-prose a {
+    @apply font-semibold text-mnpink underline underline-offset-4;
+  }
+  .mn-prose ul {
+    @apply list-disc pl-6;
+  }
+  .mn-prose ol {
+    @apply list-decimal pl-6;
+  }
+  .mn-prose li + li {
+    @apply mt-2;
+  }
+  .mn-prose img {
+    @apply rounded-3xl;
+  }
+  .mn-prose strong {
+    @apply text-text-primary;
+  }
+  .mn-prose blockquote {
+    @apply rounded-2xl bg-mnblush px-5 py-4 text-text-primary;
   }
 }
 
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes bounce-slow {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-bounce-slow {
-  animation: bounce-slow 4s ease-in-out infinite;
-}
 @keyframes mnHeart {
   from { transform: translateY(0); opacity: 1; }
   to { transform: translateY(-120px); opacity: 0; }

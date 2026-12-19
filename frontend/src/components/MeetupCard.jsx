@@ -1,28 +1,22 @@
-const MeetupCard = ({ meetup }) => {
-  return (
-    <div className="bg-card rounded-2xl shadow-card overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] flex flex-col group">
-      <div className="relative h-56 overflow-hidden">
-        <img 
-          src={meetup?.image || 'https://via.placeholder.com/600x400'} 
-          alt={meetup?.title || 'Meetup'} 
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-      <div className="p-6 md:p-8 flex flex-col flex-grow">
-        <span className="text-xs font-semibold text-primary mb-3 tracking-wider uppercase">
-          {meetup?.date ? new Date(meetup.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : (meetup?.createdAt ? new Date(meetup.createdAt).toLocaleDateString() : 'Upcoming')}
-        </span>
-        <h3 className="text-xl font-bold text-text-primary mb-3 line-clamp-2 leading-snug">
-          {meetup?.title || 'Amazing Meetup Title Goes Here'}
-        </h3>
-        <p className="text-text-secondary mb-6 line-clamp-3 leading-relaxed">
-          {meetup?.description || 'This represents the placeholder description for meetup content when data is unavailable natively passed to the card.'}
-        </p>
-      </div>
-    </div>
-  );
+const formatDate = (meetup) => {
+  if (!meetup?.date) return 'Upcoming';
+  // A plain "2026-05-20" is a calendar date: show it as written, not shifted by time zone.
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(meetup.date);
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(meetup.date);
+  return Number.isNaN(d.getTime()) ? meetup.date : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 };
+
+const MeetupCard = ({ meetup }) => (
+  <div className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-mnline transition hover:shadow-[0_24px_40px_-24px_rgba(59,13,74,0.45)]">
+    <div className="relative h-56 overflow-hidden bg-mnblush">
+      {meetup?.image && <img src={meetup.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
+      <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-sm font-bold text-mnpink">{formatDate(meetup)}</span>
+    </div>
+    <div className="flex flex-grow flex-col p-6">
+      <h3 className="mb-2 text-xl font-black leading-snug text-text-primary">{meetup?.title}</h3>
+      <p className="whitespace-pre-line leading-relaxed text-text-secondary">{meetup?.description}</p>
+    </div>
+  </div>
+);
 
 export default MeetupCard;

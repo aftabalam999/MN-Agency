@@ -2,6 +2,7 @@ const Admin = require('../models/Admin');
 const asyncHandler = require('../middleware/asyncHandler');
 const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
+const { isAllowedAdminEmail, notAllowedMessage } = require('../utils/adminEmails');
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -17,12 +18,12 @@ const generateToken = (id) => {
 exports.loginAdmin = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
-  if (!email.endsWith('@mnagency.cv')) {
+  if (!isAllowedAdminEmail(email)) {
     res.status(401);
-    throw new Error('Only @mnagency.cv emails are allowed to login');
+    throw new Error(notAllowedMessage);
   }
 
-  const admin = await Admin.findOne({ email });
+  const admin = await Admin.findOne({ email: String(email).trim() });
 
   if (admin && (await admin.matchPassword(password))) {
     res.json({
@@ -43,9 +44,9 @@ exports.loginAdmin = asyncHandler(async (req, res) => {
 exports.registerAdmin = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
-  if (!email.endsWith('@mnagency.cv')) {
+  if (!isAllowedAdminEmail(email)) {
     res.status(400);
-    throw new Error('Only @mnagency.cv emails are allowed to register');
+    throw new Error(notAllowedMessage);
   }
 
   const adminExists = await Admin.findOne({ email });
@@ -82,11 +83,11 @@ exports.googleLogin = asyncHandler(async (req, res) => {
     });
     
     const payload = ticket.getPayload();
-    const { email, name } = payload;
+    const { email, name, email_verified: verified } = payload;
 
-    if (!email.endsWith('@mnagency.cv')) {
+    if (!verified || !isAllowedAdminEmail(email)) {
       res.status(401);
-      throw new Error('Only @mnagency.cv emails are allowed to login');
+      throw new Error(notAllowedMessage);
     }
 
     let admin = await Admin.findOne({ email });

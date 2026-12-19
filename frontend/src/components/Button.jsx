@@ -1,19 +1,18 @@
-const Button = ({ children, variant = 'primary', className = '', ...props }) => {
-  const baseStyles = "inline-flex items-center justify-center rounded-full px-8 py-3.5 font-bold transition-all duration-300 ease-in-out active:scale-95";
-  
-  const variants = {
-    primary: "bg-primary text-white hover:opacity-90 hover:shadow-lg",
-    outline: "bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white"
-  };
-
-  return (
-    <button 
-      className={`${baseStyles} ${variants[variant]} ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
-  );
+const variants = {
+  primary: 'bg-gradient-to-r from-mnpink to-mnorange text-white hover:opacity-95',
+  outline: 'border-2 border-mnline bg-white text-text-primary hover:border-mnpink',
+  soft: 'bg-mnblush text-mnpink hover:bg-[#ffd0e6]',
+  danger: 'bg-red-50 text-red-600 hover:bg-red-100',
 };
+
+const Button = ({ children, variant = 'primary', className = '', type = 'button', ...props }) => (
+  <button
+    type={type}
+    className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 font-bold transition disabled:opacity-50 ${variants[variant] || variants.primary} ${className}`}
+    {...props}
+  >
+    {children}
+  </button>
+);
 
 export default Button;

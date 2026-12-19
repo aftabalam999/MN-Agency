@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState, useCallback } from 'react';
 import api from '../../services/api';
 import Card from '../../components/Card';
@@ -87,7 +86,7 @@ const MeetupsAdmin = () => {
       await api.post('/settings', { key: 'meetup_sections', value: pageSections });
       toast.success('Page sections saved successfully');
       fetchData(); // Refresh to ensure everything is in sync
-    } catch (err) {
+    } catch {
       toast.error('Failed to save sections');
     }
   };
@@ -131,7 +130,7 @@ const MeetupsAdmin = () => {
         await api.delete(`/meetups/${id}`);
         toast.success('Meetup deleted');
         fetchData();
-      } catch (err) {
+      } catch {
         toast.error('Delete failed');
       }
     }
@@ -140,7 +139,7 @@ const MeetupsAdmin = () => {
   if (loading) return <div className="p-8 animate-pulse text-primary font-bold">Loading Management Console...</div>;
 
   return (
-    <div className="space-y-12 pb-24">
+    <div className="space-y-10 pb-16">
       <div className="flex justify-between items-center bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
         <div>
           <h1 className="text-3xl font-black text-text-primary tracking-tight">Meetups CMS</h1>
@@ -173,7 +172,7 @@ const MeetupsAdmin = () => {
             <Card key={index} className="relative group border-2 border-transparent hover:border-primary/20 transition-all overflow-visible">
               <button 
                 onClick={() => removeSection(index)}
-                className="absolute -top-3 -right-3 w-8 h-8 bg-red-500 text-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center hover:scale-110 z-10"
+                className="absolute -top-3 -right-3 w-8 h-8 bg-red-500 text-white rounded-full shadow-lg transition-all flex items-center justify-center hover:scale-110 z-10"
               >
                 ×
               </button>
@@ -195,7 +194,7 @@ const MeetupsAdmin = () => {
                         className="w-full border-gray-200 border p-3 rounded-xl font-bold focus:ring-2 focus:ring-primary/20 outline-none transition-all" 
                         value={section.title} 
                         onChange={e => updateSection(index, 'title', e.target.value)}
-                        placeholder="e.g. Tikko Meetup"
+                        placeholder="e.g. MN Agency Meetup"
                       />
                     </div>
                   </div>
@@ -216,6 +215,7 @@ const MeetupsAdmin = () => {
                     value={section.image || ''} 
                     onChange={url => updateSection(index, 'image', url)} 
                     placeholder="Add header picture"
+                    required={false}
                   />
                 </div>
               </div>
@@ -248,7 +248,7 @@ const MeetupsAdmin = () => {
               </label>
               <div className="flex flex-col md:flex-row gap-4 items-center">
                 <select 
-                  className="flex-grow border-2 border-white p-4 rounded-xl font-bold bg-white shadow-sm outline-none focus:border-primary transition-all text-lg"
+                  className="w-full min-w-0 flex-grow border-2 border-white p-4 rounded-xl font-bold bg-white shadow-sm outline-none focus:border-primary transition-all text-lg"
                   value={formData.section}
                   onChange={e => setFormData({...formData, section: e.target.value})}
                 >
@@ -317,7 +317,7 @@ const MeetupsAdmin = () => {
             </div>
 
             <div className="flex gap-4 pt-4">
-              <Button type="submit" className={`flex-grow h-16 text-lg shadow-xl ${editingId ? '!bg-secondary shadow-secondary/20' : 'shadow-primary/20'}`}>
+              <Button type="submit" className={`flex-grow h-16 text-lg shadow-xl ${editingId ? '!bg-mnplum' : 'shadow-primary/20'}`}>
                 {editingId ? 'Save Changes to Meetup' : 'Schedule This Meetup'}
               </Button>
               {editingId && (

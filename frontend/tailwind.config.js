@@ -16,6 +16,10 @@ export default {
         mnorange: '#ff8a1f',
         mnplum: '#3b0d4a',
         mnblush: '#ffe0ef',
+        mnline: '#eadff0',
+      },
+      fontFamily: {
+        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         'xl': '16px',
