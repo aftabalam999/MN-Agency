@@ -37,11 +37,11 @@ const ImageUploader = ({ value, onChange, placeholder = "Image URL", required = 
         onChange={e => onChange(e.target.value)} 
         className="adm-input flex-1 min-w-0" 
       />
-      <div className="relative flex min-w-[120px] cursor-pointer items-center justify-center rounded-xl border-2 border-mnline bg-mnblush px-3 transition-colors hover:border-mnpink">
+      <div className="relative flex min-w-[120px] cursor-pointer items-center justify-center rounded-xl border-2 border-mnline bg-mnlav px-3 transition-colors hover:border-mnviolet">
         {uploading ? (
           <span className="text-sm font-semibold text-gray-500">Uploading...</span>
         ) : (
-          <span className="text-sm font-bold text-mnpink">Upload</span>
+          <span className="text-sm font-bold text-mnviolet">Upload</span>
         )}
         <input 
           type="file" 

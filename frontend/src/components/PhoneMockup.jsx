@@ -1,5 +1,5 @@
 // Drawn phone screens for the Home page (no photos needed).
-// variant: 'live' | 'party' | 'pk'
+// variant: 'discover' | 'live' | 'party' | 'pk'
 
 const Host = ({ hue = 320, className = 'w-3/4' }) => (
   <svg viewBox="0 0 120 140" className={`block mx-auto ${className}`} aria-hidden="true">
@@ -59,6 +59,29 @@ const InputBar = () => (
 );
 
 const screens = {
+  discover: () => (
+    <>
+      <div className="absolute inset-0 bg-white" />
+      <div className="absolute inset-x-0 top-0 z-10 px-3 pt-9 text-[#2c2541]">
+        <div className="flex items-center gap-2.5 text-[11px] font-semibold text-[#8a829b]">
+          <span>Follow</span><span className="text-[13px] font-extrabold text-[#2c2541]">Live</span><span>PK</span><span>New</span>
+        </div>
+        <div className="mt-2 flex h-14 items-center justify-center rounded-xl bg-gradient-to-r from-[#7b2cf5] to-[#ff4fa3] text-sm font-black text-white">Welcome to MN</div>
+        <div className="mt-2 grid grid-cols-2 gap-1.5 text-[10px] font-bold text-white">
+          <span className="rounded-lg bg-gradient-to-r from-[#ffb347] to-[#ffcc33] px-2 py-1.5">Ranking</span>
+          <span className="rounded-lg bg-gradient-to-r from-[#ff7eb3] to-[#ff758c] px-2 py-1.5">Activity</span>
+        </div>
+      </div>
+      <div className="absolute inset-x-3 top-[150px] grid grid-cols-2 gap-1.5">
+        {[300, 20, 200, 330, 260, 40].map((h, i) => (
+          <div key={i} className="relative flex aspect-[4/5] items-end overflow-hidden rounded-lg" style={{ background: `linear-gradient(160deg, hsl(${h} 75% 72%), hsl(${h} 70% 45%))` }}>
+            <Host hue={h} className="w-full" />
+            <span className="absolute bottom-1 left-1 rounded bg-black/40 px-1 text-[9px]">Host {i + 1}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  ),
   live: () => (
     <>
       <div className="absolute inset-0 bg-gradient-to-b from-[#ff6fb0] via-[#7b1fa2] to-[#2a0d36]" />

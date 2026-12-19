@@ -24,7 +24,6 @@ const ContentAdmin = () => {
 
   const [saved, setSaved] = useState(null);
   const [drafts, setDrafts] = useState({});
-  const [pages, setPages] = useState([]);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -32,7 +31,6 @@ const ContentAdmin = () => {
     api.get('/settings', { params: { t: Date.now() } })
       .then(({ data }) => setSaved(data || {}))
       .catch(() => { toast.error('Could not load the site content'); setSaved({}); });
-    api.get('/pages').then(({ data }) => setPages(Array.isArray(data) ? data : [])).catch(() => {});
   }, []);
 
   const current = useMemo(() => (saved ? mergeContent(defaults[key] || {}, saved[key]) : null), [saved, key]);
@@ -70,7 +68,7 @@ const ContentAdmin = () => {
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[260px_minmax(0,1fr)]">
-      <SitePaths extra={pages.map((p) => `/p/${p.slug}`)} />
+      <SitePaths />
 
       <aside className="min-w-0">
         <h1 className="mb-1 text-3xl font-black text-text-primary">Site content</h1>
@@ -87,7 +85,7 @@ const ContentAdmin = () => {
               <div className="mb-1.5 px-3 text-sm font-bold text-text-secondary">{g}</div>
               {schema.filter((s) => s.group === g).map((s) => (
                 <button key={s.key} onClick={() => setParams({ section: s.key })}
-                  className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left font-semibold ${s.key === key ? 'bg-mnblush text-mnpink' : 'text-text-primary hover:bg-white'}`}>
+                  className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left font-semibold ${s.key === key ? 'bg-mnlav text-mnviolet' : 'text-text-primary hover:bg-white'}`}>
                   {s.title}
                   {dirtyKeys.includes(s.key) && <span className="h-2.5 w-2.5 rounded-full bg-mnorange" title="Unsaved changes" />}
                 </button>
@@ -98,30 +96,30 @@ const ContentAdmin = () => {
       </aside>
 
       <section className="min-w-0 rounded-3xl bg-white ring-1 ring-mnline">
-        <div className="sticky top-16 z-10 flex flex-wrap lg:top-0 items-center justify-between gap-3 rounded-t-3xl border-b border-mnline bg-white/95 p-4 backdrop-blur md:px-6">
+        <div className="sticky top-16 z-10 flex flex-wrap items-center justify-between gap-3 rounded-t-3xl border-b border-mnline bg-white/95 p-4 backdrop-blur md:px-6">
           <div className="min-w-0">
             <h2 className="text-xl font-black text-text-primary">{section.title}</h2>
             {dirty ? <p className="text-sm font-semibold text-mnorange">Unsaved changes</p> : <p className="text-sm text-text-secondary">All changes saved</p>}
           </div>
           <div className="flex flex-wrap gap-2">
-            <a href={section.path} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-xl px-4 font-semibold text-text-secondary hover:bg-mnblush">View page</a>
-            {dirty && <button onClick={discard} className="min-h-[44px] rounded-xl px-4 font-semibold text-text-secondary hover:bg-mnblush">Undo changes</button>}
+            <a href={section.path} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-xl px-4 font-semibold text-text-secondary hover:bg-mnlav">View page</a>
+            {dirty && <button onClick={discard} className="min-h-[44px] rounded-xl px-4 font-semibold text-text-secondary hover:bg-mnlav">Undo changes</button>}
             <button onClick={save} disabled={!dirty || saving}
-              className="min-h-[44px] rounded-xl bg-gradient-to-r from-mnpink to-mnorange px-6 font-bold text-white disabled:opacity-40">
+              className="min-h-[44px] rounded-xl bg-gradient-to-r from-mnviolet via-mnpink to-mnorange px-6 font-bold text-white disabled:opacity-40">
               {saving ? 'Saving…' : 'Save'}
             </button>
           </div>
         </div>
 
         <div className="p-4 md:p-6">
-          {section.help && <p className="mb-6 rounded-2xl bg-mnblush px-4 py-3 text-text-primary">{section.help}</p>}
+          {section.help && <p className="mb-6 rounded-2xl bg-mnlav px-4 py-3 text-text-primary">{section.help}</p>}
           {!draft ? (
-            <div className="grid gap-4">{[0, 1, 2, 3].map((i) => <div key={i} className="h-14 animate-pulse rounded-xl bg-mnblush" />)}</div>
+            <div className="grid gap-4">{[0, 1, 2, 3].map((i) => <div key={i} className="h-14 animate-pulse rounded-xl bg-mnlav" />)}</div>
           ) : (
             <Fields key={key} fields={section.fields} value={draft} onChange={(v) => setDrafts((d) => ({ ...d, [key]: v }))} idPrefix={key} />
           )}
           <div className="mt-10 border-t border-mnline pt-5">
-            <button onClick={resetToDefault} className="min-h-[44px] rounded-xl px-3 text-sm font-semibold text-text-secondary hover:bg-mnblush">
+            <button onClick={resetToDefault} className="min-h-[44px] rounded-xl px-3 text-sm font-semibold text-text-secondary hover:bg-mnlav">
               Put back the original text for this section
             </button>
           </div>

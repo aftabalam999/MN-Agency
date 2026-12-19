@@ -7,11 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#ff2d87',
+        primary: '#9b2cf5',
         background: '#fff5fa',
         card: '#FFFFFF',
         'text-primary': '#1F2937',
         'text-secondary': '#6B7280',
+        mnviolet: '#9b2cf5',
+        mnlav: '#f3e6ff',
+        mnink: '#2c2541',
         mnpink: '#ff2d87',
         mnorange: '#ff8a1f',
         mnplum: '#3b0d4a',

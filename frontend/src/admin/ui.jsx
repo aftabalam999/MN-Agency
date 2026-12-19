@@ -31,7 +31,7 @@ export const EmptyRow = ({ children }) => (
 
 export const RowButton = ({ children, danger, ...props }) => (
   <button type="button" {...props}
-    className={`min-h-[40px] rounded-xl px-3 text-sm font-bold ${danger ? 'text-red-600 hover:bg-red-50' : 'text-mnpink hover:bg-mnblush'}`}>
+    className={`min-h-[40px] rounded-xl px-3 text-sm font-bold ${danger ? 'text-red-600 hover:bg-red-50' : 'text-mnviolet hover:bg-mnlav'}`}>
     {children}
   </button>
 );

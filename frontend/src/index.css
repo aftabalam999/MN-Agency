@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 80px;
   }
 
   body {
@@ -21,13 +21,13 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    @apply border-mnpink ring-2 ring-mnpink/20;
+    @apply border-mnviolet ring-2 ring-mnviolet/20;
   }
   input[type='checkbox'] {
-    @apply h-5 w-5 accent-mnpink;
+    @apply h-5 w-5 accent-mnviolet;
   }
   :focus-visible {
-    outline-color: #ff8a1f;
+    outline-color: #9b2cf5;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -41,81 +41,12 @@
 }
 
 @layer components {
-  /* Cards (used across the admin panel) */
-  .ui-card {
-    @apply rounded-3xl bg-white p-6 ring-1 ring-mnline md:p-8;
-  }
-
-  .ui-button {
-    @apply inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-mnpink to-mnorange px-6 py-3 font-bold text-white transition hover:opacity-95;
-  }
-
-  .ui-button-outline {
-    @apply inline-flex items-center justify-center rounded-2xl border-2 border-mnline bg-white px-6 py-3 font-bold text-text-primary transition hover:border-mnpink;
-  }
-
-  .ui-section {
-    @apply mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24;
-  }
-
-  .ui-section-header {
-    @apply mb-12 flex flex-col items-start;
-  }
-
-  .ui-pill {
-    @apply mb-5 inline-flex rounded-full bg-mnblush px-4 py-1.5 text-sm font-bold text-mnpink;
-  }
-
-  .ui-heading {
-    @apply text-3xl font-black leading-tight tracking-tight text-text-primary md:text-5xl;
-  }
-
-  .ui-subtext {
-    @apply mt-3 max-w-2xl text-lg leading-relaxed text-text-secondary;
-  }
-
   /* Admin labels and inputs */
   .adm-label {
     @apply grid min-w-0 grid-cols-1 gap-1.5 text-sm font-semibold text-text-primary;
   }
   .adm-input {
     @apply w-full min-w-0 border-2 px-3.5 py-2.5;
-  }
-
-  /* Content from Admin → Pages (HTML) */
-  .mn-prose {
-    @apply text-lg leading-relaxed text-text-secondary;
-  }
-  .mn-prose > * + * {
-    @apply mt-5;
-  }
-  .mn-prose h1,
-  .mn-prose h2 {
-    @apply mt-10 text-3xl font-black leading-tight text-text-primary;
-  }
-  .mn-prose h3 {
-    @apply mt-8 text-2xl font-black text-text-primary;
-  }
-  .mn-prose a {
-    @apply font-semibold text-mnpink underline underline-offset-4;
-  }
-  .mn-prose ul {
-    @apply list-disc pl-6;
-  }
-  .mn-prose ol {
-    @apply list-decimal pl-6;
-  }
-  .mn-prose li + li {
-    @apply mt-2;
-  }
-  .mn-prose img {
-    @apply rounded-3xl;
-  }
-  .mn-prose strong {
-    @apply text-text-primary;
-  }
-  .mn-prose blockquote {
-    @apply rounded-2xl bg-mnblush px-5 py-4 text-text-primary;
   }
 }
 

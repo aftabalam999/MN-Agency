@@ -16,7 +16,7 @@ const AdminLogin = () => {
 
   const done = (data) => {
     localStorage.setItem('adminInfo', JSON.stringify(data));
-    navigate('/admin/dashboard');
+    navigate('/admin');
   };
 
   const handleLogin = async (e) => {
@@ -34,10 +34,10 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-gradient-to-br from-mnblush via-white to-[#ffe9d6] px-4 py-10">
+    <div className="grid min-h-screen place-items-center bg-gradient-to-br from-[#ecd6ff] via-[#f6e3fb] to-[#e9d5ff] px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-6 flex justify-center"><Logo global={global} /></div>
-        <div className="rounded-[28px] bg-white p-6 shadow-[0_20px_60px_-20px_rgba(255,45,135,.35)] ring-1 ring-mnline md:p-8">
+        <div className="rounded-[28px] bg-white p-6 shadow-[0_20px_60px_-20px_rgba(155,44,245,.35)] ring-1 ring-mnline md:p-8">
           <h1 className="text-center text-3xl font-black text-text-primary">Admin sign in</h1>
           <p className="mt-1 text-center text-text-secondary">Edit your website from here.</p>
           {error && <div role="alert" className="mt-5 rounded-2xl bg-red-50 p-3 text-center font-semibold text-red-700">{error}</div>}
@@ -67,7 +67,7 @@ const AdminLogin = () => {
             />
           </div>
         </div>
-        <Link to="/" className="mt-6 block text-center font-semibold text-mnpink">← Back to the website</Link>
+        <Link to="/" className="mt-6 block text-center font-semibold text-mnviolet">← Back to the website</Link>
       </div>
     </div>
   );
