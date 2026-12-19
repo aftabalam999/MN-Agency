@@ -7,11 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#2BB7A9',
-        background: '#E6F7F5',
+        primary: '#ff2d87',
+        background: '#fff5fa',
         card: '#FFFFFF',
         'text-primary': '#1F2937',
         'text-secondary': '#6B7280',
+        mnpink: '#ff2d87',
+        mnorange: '#ff8a1f',
+        mnplum: '#3b0d4a',
+        mnblush: '#ffe0ef',
       },
       borderRadius: {
         'xl': '16px',

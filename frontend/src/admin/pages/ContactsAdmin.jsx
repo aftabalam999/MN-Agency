@@ -35,7 +35,7 @@ const ContactsAdmin = () => {
                   </td>
                   <td className="p-4 max-w-md">{msg.message}</td>
                   <td className="p-4">
-                     <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${msg.status==='new' ? 'bg-[#E6F7F5] text-primary' : 'bg-gray-100 text-gray-600'}`}>{msg.status}</span>
+                     <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${msg.status==='new' ? 'bg-[#ffe0ef] text-primary' : 'bg-gray-100 text-gray-600'}`}>{msg.status}</span>
                   </td>
                 </tr>
               ))}

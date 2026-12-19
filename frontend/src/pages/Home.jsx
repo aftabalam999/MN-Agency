@@ -1,316 +1,258 @@
 import { useState } from 'react';
-import Button from '../components/Button';
 import { Link } from 'react-router-dom';
-import heroImg from '../assets/hero.png';
 import useSettings from '../hooks/useSettings';
-import FadeIn from '../components/FadeIn';
 import PageSkeleton from '../components/PageSkeleton';
+import PhoneMockup from '../components/PhoneMockup';
+
+// Default content. The hero and benefits text can be changed from
+// Admin → Settings (Hero Section, Benefits); the WhatsApp number and
+// email come from Admin → Settings → Global.
+const defaultContent = {
+  owner: 'Akram',
+  hero: {
+    pill: 'Live-streaming host agency',
+    title: 'Become a live host with MN Agency',
+    subtitle:
+      'We help new and experienced hosts start streaming, reach their targets and get paid on time. Agents who build their own team earn commission on everything their hosts and sub-agents bring in.',
+    ctaText: 'Join MN Agency',
+  },
+  benefits: {
+    title: 'Why hosts join MN Agency',
+    items: [
+      { title: 'Fixed salary packages', desc: 'Top hosts can qualify for a fixed monthly salary on top of their gifts and rewards.' },
+      { title: 'Withdraw by yourself', desc: 'Cash out your earnings through your local bank, e-wallet or other supported payment methods.' },
+      { title: 'Lots of rewards', desc: 'Free target rewards, events and bonuses make it easier to earn more every week.' },
+      { title: 'High agent commission', desc: 'Agents earn commission on the total income of the hosts and sub-agents in their team.' },
+    ],
+  },
+};
+
+const benefitStyles = [
+  { bg: 'bg-[#ffe2f2]', icon: (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true"><rect x="4" y="12" width="40" height="26" rx="6" fill="#ff2d87" /><circle cx="24" cy="25" r="7" fill="#fff" /><path d="M24 21v8M21.5 23h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="#ff2d87" strokeWidth="1.6" fill="none" /></svg>
+  ) },
+  { bg: 'bg-[#fff4dc]', icon: (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="6" fill="#ff8a1f" /><rect x="28" y="20" width="15" height="10" rx="4" fill="#fff" /><circle cx="34" cy="25" r="2.2" fill="#ff8a1f" /></svg>
+  ) },
+  { bg: 'bg-[#e2fff0]', icon: (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="4" fill="#12b886" /><rect x="5" y="14" width="38" height="9" rx="3" fill="#0ca678" /><rect x="21" y="14" width="6" height="28" fill="#fff" /><path d="M24 14c-3-7-11-7-10-2 1 3 7 2 10 2 3 0 9 1 10-2 1-5-7-5-10 2z" fill="#0ca678" /></svg>
+  ) },
+  { bg: 'bg-[#e2f4ff]', icon: (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true"><rect x="6" y="28" width="8" height="14" rx="2" fill="#228be6" /><rect x="20" y="19" width="8" height="23" rx="2" fill="#228be6" /><rect x="34" y="9" width="8" height="33" rx="2" fill="#228be6" /><path d="M8 22l13-9 8 5 13-11" stroke="#1971c2" strokeWidth="3" fill="none" strokeLinecap="round" /></svg>
+  ) },
+];
+
+const formats = [
+  { key: 'live', name: 'Live Stream', text: 'Go live on your own. Chat with fans, sing, talk or share your day, and receive gifts that turn into earnings.' },
+  { key: 'party', name: 'Party Room', text: 'Host a voice and video room with up to nine guests. Great for music nights, games and making new friends.' },
+  { key: 'pk', name: 'PK Show', text: 'Challenge another host to a timed gift battle. Fans cheer with gifts and the winner gets bonus rewards.' },
+];
+
+const steps = [
+  { title: 'Apply', text: 'Fill in the contact form or message us on WhatsApp with your name and app ID.' },
+  { title: 'Get set up', text: "Akram's team adds you to MN Agency, explains the targets and gives you streaming tips." },
+  { title: 'Go live and earn', text: 'Stream on your own schedule, hit your targets and withdraw your earnings.' },
+];
+
+const gradientBtn =
+  'inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-mnpink to-mnorange px-7 font-bold text-white shadow-[0_10px_24px_-10px_rgba(255,45,135,0.7)] transition hover:opacity-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-mnorange';
+const ghostBtn =
+  'inline-flex min-h-[52px] items-center justify-center rounded-2xl border-2 border-[#eadff0] bg-white px-7 font-bold text-text-primary transition hover:border-mnpink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-mnorange';
+
+// Keep only non-empty values so blank admin fields fall back to the defaults.
+const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj?.[k]).map((k) => [k, obj[k]]));
 
 const Home = () => {
   const { settings, loading } = useSettings();
-  const [activeBenefit, setActiveBenefit] = useState(0);
-
-  // Default Content if settings are not loaded
-  const defaultContent = {
-    hero: {
-      pill: 'Leading Talent Agency',
-      title: 'Develop your skills in a <span class="text-primary underline decoration-8 underline-offset-[12px]">new & unique way</span>',
-      subtitle: "Join the world's most innovative talent network. Empowering creators to monetize their passion and reach a global audience.",
-      image: heroImg,
-      ctaText: 'Enroll Now',
-      watchDemoUrl: '#',
-      card1Value: '5k+',
-      card1Label: 'Active Hosts',
-      card2Value: '$25.4k',
-      card2Label: 'Monthly Earnings'
-    },
-    logos: {
-      list: ['DUOLINGO', 'MAGIC LEAP', 'MICROSOFT', 'CODECOV', 'USER TESTING']
-    },
-    benefits: {
-      pill: 'Our Benefits',
-      title: 'Why Join Our Online <span class="text-primary">Learning Community?</span>',
-      items: [
-        { title: 'Online Degrees', desc: 'Earn recognized qualifications from leading institutions.' },
-        { title: 'Short Courses', desc: 'Quickly master new skills with our intensive short programs.' },
-        { title: 'Expert Instruction', desc: 'Learn directly from industry leaders and professional creators.' },
-        { title: '1.5k+ Video Lessons', desc: 'Access an extensive library of high-quality learning materials.' }
-      ]
-    },
-    courses: {
-      pill: 'Top Categories',
-      title: 'Our Popular <span class="text-primary">Courses</span>',
-      subtitle: 'Discover the highest rated content from our community of world-class creators and hosts.',
-      items: [
-        { title: 'Web Design & Development', category: 'Coding', price: '$563.00', students: '12.5k', instructor: 'John Doe' },
-        { title: 'Wireframing & Prototyping', category: 'UI/UX Design', price: '$153.00', students: '8.2k', instructor: 'John Doe' },
-        { title: 'Python for Data Science', category: 'Data Science', price: '$432.00', students: '15.1k', instructor: 'John Doe' }
-      ]
-    },
-    cta: {
-      title: 'If You Are A Certified <span class="text-white/60">Teacher</span> Then Become An <span class="underline decoration-8 underline-offset-[12px]">Instructor</span>',
-      subtitle: 'Join our elite team of educators and share your knowledge with millions of eager students worldwide.',
-      btnText: 'Get Started Today'
-    },
-    testimonials: {
-      pill: 'Testimonials',
-      title: 'Student <span class="text-primary">Success Stories</span>',
-      items: [
-        { name: 'Alice Williams', role: 'Web Developer', comment: "The quality of instruction here is unparalleled. I've transformed my career through these courses and the supportive community." },
-        { name: 'Alice Williams', role: 'Web Developer', comment: "The quality of instruction here is unparalleled. I've transformed my career through these courses and the supportive community." },
-        { name: 'Alice Williams', role: 'Web Developer', comment: "The quality of instruction here is unparalleled. I've transformed my career through these courses and the supportive community." }
-      ]
-    }
-  };
-
-  const content = {
-    hero: { ...defaultContent.hero, ...settings.hero },
-    logos: { ...defaultContent.logos, ...settings.logos },
-    benefits: { ...defaultContent.benefits, ...settings.benefits },
-    courses: { ...defaultContent.courses, ...settings.courses },
-    cta: { ...defaultContent.cta, ...settings.cta },
-    testimonials: { ...defaultContent.testimonials, ...settings.testimonials }
-  };
+  const [tab, setTab] = useState(0);
 
   if (loading) return <PageSkeleton />;
 
+  const hero = { ...defaultContent.hero, ...pick(settings.hero, ['pill', 'title', 'subtitle', 'ctaText']) };
+  const savedItems = (settings.benefits?.items || []).filter((b) => b?.title);
+  const benefits = {
+    title: settings.benefits?.title || defaultContent.benefits.title,
+    items: savedItems.length === 4 ? savedItems : defaultContent.benefits.items,
+  };
+  const phone = (settings.global?.whatsapp || '').replace(/\D/g, '');
+  const email = settings.global?.email || '';
+  const waLink = phone
+    ? `https://wa.me/${phone}?text=${encodeURIComponent(`Hi ${defaultContent.owner}, I want to join MN Agency.`)}`
+    : null;
+
+  const onTabKey = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const next = (tab + (e.key === 'ArrowRight' ? 1 : formats.length - 1)) % formats.length;
+    setTab(next);
+    document.getElementById(`format-${formats[next].key}`)?.focus();
+  };
+
   return (
-    <div className="flex flex-col w-full">
-      {/* Hero Section */}
-      <FadeIn direction="none" delay={0}>
-        <section className="relative overflow-hidden pt-15 pb-24 lg:pt-28 lg:pb-36 bg-background">
-          <div className="max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-16 items-center">
-            <div className="z-10">
-              <FadeIn direction="up" delay={0.1}>
-                <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-xs uppercase tracking-widest mb-8">
-                  {content.hero.pill}
-                </div>
-              </FadeIn>
-              <FadeIn direction="up" delay={0.2}>
-                <h1
-                  className="text-5xl md:text-7xl font-black text-text-primary leading-tight mb-8 tracking-tighter"
-                  dangerouslySetInnerHTML={{ __html: content.hero.title }}
-                />
-              </FadeIn>
-              <FadeIn direction="up" delay={0.3}>
-                <p className="text-xl text-text-secondary mb-12 max-w-xl leading-relaxed">
-                  {content.hero.subtitle}
-                </p>
-              </FadeIn>
-              <FadeIn direction="up" delay={0.4}>
-                <div className="flex flex-col sm:flex-row gap-6">
-                  <Link to="/contact">
-                    <Button className="w-full sm:w-auto h-16 px-10 text-lg">{content.hero.ctaText}</Button>
-                  </Link>
-                  <a href={content.hero.watchDemoUrl} className="flex items-center gap-4 cursor-pointer group">
-                    <div className="w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center transition-transform group-hover:scale-110 border border-gray-100">
-                      <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.333-5.89a1.5 1.5 0 000-2.538L6.3 2.841z" />
-                      </svg>
-                    </div>
-                    <span className="font-bold text-text-primary underline decoration-2 underline-offset-4">Watch Demo</span>
-                  </a>
-                </div>
-              </FadeIn>
+    <div className="flex w-full flex-col overflow-x-clip">
+      {/* Hero */}
+      <section className="relative bg-mnblush bg-[radial-gradient(60%_80%_at_85%_30%,rgba(255,138,31,0.33),transparent_70%),radial-gradient(50%_70%_at_10%_90%,rgba(255,45,135,0.27),transparent_70%)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+          <div className="min-w-0">
+            <div className="mb-6 inline-flex rounded-full bg-white/70 px-4 py-1.5 text-sm font-bold text-mnpink">{hero.pill}</div>
+            <h1
+              className="text-4xl font-black leading-[1.05] tracking-tight text-text-primary md:text-6xl"
+              dangerouslySetInnerHTML={{ __html: hero.title }}
+            />
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">{hero.subtitle}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className={gradientBtn}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 17l2 2a2 2 0 0 0 3-3" /><path d="M14 14l2.5 2.5a2 2 0 0 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a2 2 0 0 1-3-3l2.8-2.8a5 5 0 0 1 6.4-.6l.5.3" /><path d="M21 3l1 11h-2M3 3L2 14l6.5 6.5a2 2 0 0 0 3-3M3 4h8" /></svg>
+                {hero.ctaText}
+              </Link>
+              {waLink && (
+                <a href={waLink} target="_blank" rel="noopener noreferrer" className={ghostBtn}>Chat on WhatsApp</a>
+              )}
             </div>
-
-            <div className="relative">
-              <FadeIn direction="left" delay={0.3}>
-                <div className="relative z-10 w-full max-w-2xl mx-auto">
-                  <div className="rounded-[3rem] overflow-hidden bg-primary/5 p-4 border border-primary/10 min-h-[500px] flex items-center justify-center">
-                    <img
-                      src={content.hero.image}
-                      alt="Hero"
-                      fetchPriority="high"
-                      decoding="async"
-                      className="w-full h-[700px] rounded-[2.5rem] shadow-2xl transition-transform hover:scale-[1.02] duration-700"
-                      onLoad={(e) => e.target.classList.add('opacity-100')}
-                      onError={(e) => {
-                        e.target.src = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop';
-                      }}
-                    />
-                  </div>
-
-                  {/* Floating Cards */}
-                  <div className="absolute -top-8 -right-8 ui-floating-card animate-bounce-slow">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold">{content.hero.card1Value}</div>
-                      <div>
-                        <div className="text-[10px] text-text-secondary uppercase font-bold tracking-wider">{content.hero.card1Label}</div>
-                        <div className="text-sm font-black text-text-primary">Global Reach</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="absolute top-1/2 -left-12 ui-floating-card animate-float">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                      </div>
-                      <div>
-                        <div className="text-[10px] text-text-secondary uppercase font-bold tracking-wider">{content.hero.card2Label}</div>
-                        <div className="text-sm font-black text-text-primary">{content.hero.card2Value} Monthly</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </FadeIn>
-
-              {/* Background Decorations */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-[120px] -z-10" />
+            <div className="mt-8 flex items-center gap-3 text-text-secondary">
+              <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-mnplum font-bold text-white">{defaultContent.owner[0]}</span>
+              <div>
+                Owned and managed by <strong className="text-text-primary">{defaultContent.owner}</strong>
+                <br />Replies personally to every new host
+              </div>
             </div>
           </div>
-        </section>
-      </FadeIn>
 
-      {/* Logo Cloud Section */}
-      <section className="py-12 bg-primary">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-wrap justify-center items-center gap-x-16 gap-y-8 text-white/60">
-          {content.logos.list.map((logo, i) => (
-            <span key={i} className="text-2xl font-black italic tracking-tighter hover:text-white transition-colors cursor-pointer uppercase">{logo}</span>
-          ))}
+          <div className="relative flex justify-center py-2" aria-label="Phone showing a live stream">
+            <PhoneMockup variant="party" className="!absolute left-0 top-1/2 hidden w-[210px] -translate-y-1/2 -rotate-[8deg] opacity-70 xl:block" />
+            <PhoneMockup variant="pk" className="!absolute right-0 top-1/2 hidden w-[210px] -translate-y-1/2 rotate-[8deg] opacity-70 xl:block" />
+            <PhoneMockup variant="live" className="z-10 w-[min(290px,78vw)]" />
+          </div>
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="ui-section">
-        <div className="grid lg:grid-cols-2 gap-16 md:gap-24 items-center">
-          {/* Dynamic Interactive Image Display */}
-          <div className="relative aspect-square md:aspect-[4/3] lg:aspect-[4/4.5] bg-gray-50 rounded-[3rem] flex items-center justify-center overflow-hidden border border-gray-100 shadow-2xl transition-all duration-700">
-            {[content.benefits.image1, content.benefits.image2, content.benefits.image3, content.benefits.image4].map((imgUrl, idx) => (
-              <div
-                key={idx}
-                className={`absolute inset-0 transition-all duration-700 ease-in-out transform ${activeBenefit === idx ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0'}`}
-              >
-                {imgUrl ? (
-                  <img src={imgUrl} alt={`Benefit ${idx + 1}`} className="w-full h-full object-contain object-center" />
-                ) : (
-                  <div className="w-full h-full bg-primary/10 flex items-center justify-center font-black text-primary text-4xl">
-                    Image {idx + 1}
-                  </div>
-                )}
+      {/* Benefits */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <h2
+            className="text-3xl font-black leading-tight tracking-tight text-text-primary md:text-5xl"
+            dangerouslySetInnerHTML={{ __html: benefits.title }}
+          />
+          <p className="mt-3 max-w-2xl text-lg text-text-secondary">Everything you need to turn your live streams into a steady income.</p>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.items.map((b, i) => (
+              <div key={i} className={`rounded-3xl p-6 ${benefitStyles[i % 4].bg}`}>
+                {benefitStyles[i % 4].icon}
+                <h3 className="mb-2 mt-4 text-xl font-black text-text-primary">{b.title}</h3>
+                <p className="text-text-secondary">{b.desc}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div>
-            <div className="ui-pill">{content.benefits.pill}</div>
-            <h2
-              className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary leading-tight mb-12 tracking-tight"
-              dangerouslySetInnerHTML={{ __html: content.benefits.title }}
-            />
-            <div className="space-y-4">
-              {content.benefits.items.map((benefit, i) => (
-                <div
-                  key={i}
-                  onMouseEnter={() => setActiveBenefit(i)}
-                  className={`flex gap-6 group cursor-pointer p-6 rounded-3xl transition-all duration-500 border-2 ${activeBenefit === i ? 'bg-white border-primary/20 shadow-[0_12px_40px_rgb(0,0,0,0.08)] scale-[1.02]' : 'border-transparent hover:bg-gray-50/50'}`}
+      {/* Discover */}
+      <section className="bg-mnplum text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-2">
+          <div className="min-w-0">
+            <h2 className="text-3xl font-black leading-tight tracking-tight md:text-5xl">Discover what you can host</h2>
+            <p className="mt-3 max-w-xl text-lg text-[#e9d6f0]">Pick the format that suits you. Many of our hosts mix all three in one week.</p>
+            <div role="tablist" aria-label="Streaming formats" className="mb-5 mt-7 flex flex-wrap gap-2.5" onKeyDown={onTabKey}>
+              {formats.map((f, i) => (
+                <button
+                  key={f.key}
+                  id={`format-${f.key}`}
+                  role="tab"
+                  aria-selected={tab === i}
+                  tabIndex={tab === i ? 0 : -1}
+                  onClick={() => setTab(i)}
+                  className={`min-h-[44px] rounded-full border-2 px-5 font-semibold transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-mnorange ${tab === i ? 'border-transparent bg-gradient-to-r from-mnpink to-mnorange' : 'border-white/30 hover:border-white/60'}`}
                 >
-                  <div className={`w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center transition-all duration-500 ${activeBenefit === i ? 'bg-primary text-white shadow-lg shadow-primary/30' : 'bg-white text-gray-400 shadow-sm group-hover:text-primary border border-gray-100'}`}>
-                    <svg className="w-6 h-6 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={activeBenefit === i ? 3 : 2.5} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className={`text-xl font-black tracking-tight mb-2 transition-colors duration-500 ${activeBenefit === i ? 'text-primary' : 'text-text-primary group-hover:text-primary/70'}`}>{benefit.title}</h3>
-                    <p className={`text-text-secondary leading-relaxed text-sm md:text-base transition-opacity duration-500 ${activeBenefit === i ? 'opacity-100' : 'opacity-70'}`}>{benefit.desc}</p>
-                  </div>
-                </div>
+                  {f.name}
+                </button>
               ))}
             </div>
+            <p className="min-h-[3.4em] text-[#e9d6f0]" aria-live="polite">{formats[tab].text}</p>
+          </div>
+          <div className="flex justify-center">
+            <PhoneMockup key={formats[tab].key} variant={formats[tab].key} className="w-[min(290px,78vw)]" />
           </div>
         </div>
       </section>
 
-      {/* Courses/Hosts Section */}
-      <section className="ui-section bg-surface/50">
-        <div className="ui-section-header">
-          <div className="ui-pill">{content.courses.pill}</div>
-          <h2
-            className="ui-heading"
-            dangerouslySetInnerHTML={{ __html: content.courses.title }}
-          />
-          <p className="ui-subtext">{content.courses.subtitle}</p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {(content.courses.items || []).map((course, i) => (
-            <div key={i} className="ui-card group">
-              <div className="aspect-video bg-gray-100 rounded-[1.5rem] mb-6 overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                {course.image ? (
-                  <img src={course.image} alt={course.title} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center font-black text-gray-400">Course Preview</div>
-                )}
+      {/* Steps */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+          <h2 className="text-3xl font-black tracking-tight text-text-primary md:text-5xl">Start in three steps</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <div key={s.title} className="rounded-3xl border-2 border-[#eadff0] p-6">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-mnpink to-mnorange text-lg font-black text-white">{i + 1}</span>
+                <h3 className="mb-1.5 text-xl font-black text-text-primary">{s.title}</h3>
+                <p className="text-text-secondary">{s.text}</p>
               </div>
-              <div className="flex justify-between items-center mb-4">
-                <span className="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase">{course.category}</span>
-                <span className="text-primary font-black text-lg">{course.price}</span>
-              </div>
-              <h3 className="text-2xl font-black text-text-primary mb-6 group-hover:text-primary transition-colors tracking-tight">{course.title}</h3>
-              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
-                    {course.instructorImage && <img src={course.instructorImage} alt={course.instructor} className="w-full h-full object-cover" />}
-                  </div>
-                  <span className="text-sm font-bold text-text-primary">{course.instructor || 'John Doe'}</span>
-                </div>
-                <span className="text-sm text-center text-text-secondary font-bold">{course.students} <br /> Active Hosts</span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="ui-section">
-        <div className="bg-primary rounded-[3.5rem] p-12 lg:p-24 text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-1/3 h-full bg-white/5 skew-x-12 -mr-20" />
-          <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2
-                className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight"
-                dangerouslySetInnerHTML={{ __html: content.cta.title }}
-              />
-              <p className="text-xl text-white/80 mb-12 max-w-xl leading-relaxed">
-                {content.cta.subtitle}
+      {/* About */}
+      <section className="bg-mnblush">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="rounded-[28px] bg-white p-8 text-center shadow-[0_30px_60px_-40px_rgba(59,13,74,0.55)]">
+            <div className="mx-auto mb-4 grid h-28 w-28 place-items-center rounded-full bg-gradient-to-br from-mnpink to-mnorange text-5xl font-black text-white ring-4 ring-white ring-offset-4 ring-offset-mnpink/30">
+              {defaultContent.owner[0]}
+            </div>
+            <h3 className="text-2xl font-black text-text-primary">{defaultContent.owner}</h3>
+            <p className="text-text-secondary">Owner, MN Agency</p>
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-3xl font-black tracking-tight text-text-primary md:text-5xl">About MN Agency</h2>
+            <p className="mt-4 text-lg text-text-secondary">
+              MN Agency is a live-streaming agency for hosts and agents. We bring people together who love to talk, sing, play games and entertain, and we give them the support to make it a real income. Whether you are going live for the first time or already have fans, we help you grow, stay safe and get paid fairly.
+            </p>
+            <p className="mt-4 text-lg text-text-secondary">The agency is owned and run by {defaultContent.owner}, who looks after every host personally.</p>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {['Hosts and agents welcome', 'Support in your language', 'Help every day of the week'].map((f) => (
+                <li key={f} className="rounded-full border-2 border-[#eadff0] bg-white px-4 py-2 font-semibold text-text-primary">{f}</li>
+              ))}
+            </ul>
+            <Link to="/about" className="mt-6 inline-block font-bold text-mnpink underline underline-offset-4">More about us</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-2">
+          <div className="min-w-0">
+            <h2 className="text-3xl font-black tracking-tight text-text-primary md:text-5xl">Contact us</h2>
+            <p className="mt-3 max-w-xl text-lg text-text-secondary">Ready to start? Send us your details and we will get back to you on WhatsApp.</p>
+            <Link to="/contact" className={`${gradientBtn} mt-7`}>Open the contact form</Link>
+          </div>
+          <div className="grid gap-4">
+            {waLink && (
+              <a href={waLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-3xl border-2 border-[#eadff0] p-5 transition hover:border-[#25d366]">
+                <span className="grid h-12 w-12 flex-none place-items-center rounded-full bg-[#25d366] text-white">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z" /><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2 2 1-.6 1.8c-4.2.4-8.8-4.2-8.4-8.4L10 7.1l1 2z" /></svg>
+                </span>
+                <span>
+                  <b className="block text-lg text-text-primary">Inquire on WhatsApp</b>
+                  <span className="text-text-secondary">+{phone}</span>
+                </span>
+              </a>
+            )}
+            {email && (
+              <a href={`mailto:${email}`} className="flex items-center gap-4 rounded-3xl border-2 border-[#eadff0] p-5 transition hover:border-mnpink">
+                <span className="grid h-12 w-12 flex-none place-items-center rounded-full bg-mnpink text-white">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6l8.5 7 8.5-7" /></svg>
+                </span>
+                <span className="min-w-0">
+                  <b className="block text-lg text-text-primary">Mail us</b>
+                  <span className="break-all text-text-secondary">{email}</span>
+                </span>
+              </a>
+            )}
+            {!waLink && !email && (
+              <p className="rounded-3xl border-2 border-dashed border-[#eadff0] p-5 text-text-secondary">
+                Add the agency&apos;s WhatsApp number and email in Admin → Settings → Global to show them here.
               </p>
-              <Button className="bg-white !text-primary h-16 px-10 text-lg hover:bg-white/90">{content.cta.btnText}</Button>
-            </div>
-            <div className="relative flex justify-center">
-              <div className="w-full max-w-lg aspect-[4/3] rounded-[2.5rem] border-8 border-white/20 flex items-center justify-center bg-white/10 backdrop-blur-sm overflow-hidden p-4 shadow-2xl">
-                {content.cta.image ? <img src={content.cta.image} alt="User" className="w-full h-full object-cover rounded-[1.5rem]" /> : <div className="w-full h-full rounded-[1.5rem] bg-white/20 flex items-center justify-center font-black text-6xl text-white/40">IMAGE</div>}
-              </div>
-            </div>
+            )}
           </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="ui-section">
-        <div className="ui-section-header">
-          <div className="ui-pill">{content.testimonials.pill}</div>
-          <h2
-            className="ui-heading"
-            dangerouslySetInnerHTML={{ __html: content.testimonials.title }}
-          />
-        </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {content.testimonials.items.map((testimonial, i) => (
-            <div key={i} className="ui-card !rounded-3xl border-none shadow-xl">
-              <p className="text-text-secondary italic mb-8 text-lg">"{testimonial.comment}"</p>
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-gray-200" />
-                <div>
-                  <div className="font-black text-text-primary tracking-tight">{testimonial.name}</div>
-                  <div className="text-sm text-text-secondary font-bold">{testimonial.role}</div>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
     </div>
