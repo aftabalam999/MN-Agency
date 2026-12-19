@@ -49,7 +49,7 @@ const Contact = () => {
           </div>
           
           {status.message && (
-            <div className={`p-4 rounded-xl font-medium text-center ${status.state === 'success' ? 'bg-[#E6F7F5] text-primary' : 'bg-red-50 text-red-600'}`}>
+            <div className={`p-4 rounded-xl font-medium text-center ${status.state === 'success' ? 'bg-[#ffe0ef] text-primary' : 'bg-red-50 text-red-600'}`}>
               {status.message}
             </div>
           )}
