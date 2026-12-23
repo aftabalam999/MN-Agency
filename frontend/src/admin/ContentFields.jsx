@@ -4,7 +4,7 @@ import ImageUploader from '../components/ImageUploader';
 // Renders the editor fields described in content/schema.js.
 
 const emptyItem = (fields) =>
-  Object.fromEntries(fields.map((f) => [f.name, f.type === 'toggle' ? false : f.type === 'list' ? [] : '']));
+  Object.fromEntries(fields.filter((f) => f.name).map((f) => [f.name, f.type === 'toggle' ? false : f.type === 'list' ? [] : '']));
 
 let uid = 0;
 const nextId = (prefix) => `${prefix}-${++uid}`;
@@ -117,11 +117,11 @@ const ListField = ({ field, value, onChange, idPrefix }) => {
         const title = item?.[field.itemLabel] || `Item ${i + 1}`;
         const isOpen = open === i;
         return (
-          <div key={i} className="rounded-2xl bg-mnblush/50 ring-1 ring-mnline">
+          <div key={i} className="rounded-2xl bg-mnlav/50 ring-1 ring-mnline">
             <div className="flex items-center gap-1 p-1.5">
               <button type="button" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}
                 className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-xl px-3 text-left font-semibold text-text-primary hover:bg-white">
-                <span className={`text-mnpink transition ${isOpen ? 'rotate-90' : ''}`}>▸</span>
+                <span className={`text-mnviolet transition ${isOpen ? 'rotate-90' : ''}`}>▸</span>
                 <span className="truncate">{title}</span>
               </button>
               <button type="button" className={iconBtn} onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${title} up`}>↑</button>
@@ -137,7 +137,7 @@ const ListField = ({ field, value, onChange, idPrefix }) => {
         );
       })}
       <button type="button" onClick={add}
-        className="min-h-[44px] rounded-2xl border-2 border-dashed border-mnline font-semibold text-mnpink hover:border-mnpink">
+        className="min-h-[44px] rounded-2xl border-2 border-dashed border-mnline font-semibold text-mnviolet hover:border-mnviolet">
         + Add {field.label.toLowerCase().replace(/s$/, '')}
       </button>
     </div>
@@ -145,9 +145,9 @@ const ListField = ({ field, value, onChange, idPrefix }) => {
 };
 
 // Paths the link fields suggest while typing.
-export const SitePaths = ({ extra = [] }) => (
+export const SitePaths = () => (
   <datalist id="mn-site-paths">
-    {['/', '/hosts', '/services', '/recharge', '/about', '/meetup', '/contact', '/career', '/help-support', '/privacy-policy', '/terms-conditions', ...extra].map((p) => (
+    {['/#home', '/#agency', '/apps', '/apps/tikko', '/#live', '/#about', '/#contact', '/terms-conditions', '/privacy-policy', '/child-safety-policy'].map((p) => (
       <option key={p} value={p} />
     ))}
   </datalist>

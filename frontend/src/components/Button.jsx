@@ -1,6 +1,6 @@
 const variants = {
-  primary: 'bg-gradient-to-r from-mnpink to-mnorange text-white hover:opacity-95',
-  outline: 'border-2 border-mnline bg-white text-text-primary hover:border-mnpink',
+  primary: 'bg-gradient-to-r from-mnviolet via-mnpink to-mnorange text-white hover:opacity-95',
+  outline: 'border-2 border-mnline bg-white text-text-primary hover:border-mnviolet',
   soft: 'bg-mnblush text-mnpink hover:bg-[#ffd0e6]',
   danger: 'bg-red-50 text-red-600 hover:bg-red-100',
 };
