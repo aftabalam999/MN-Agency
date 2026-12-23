@@ -56,16 +56,16 @@ const Hero = ({ c, link }) => {
   const downloads = (c.downloads || []).filter((d) => d?.url);
   return (
     <section id="home" data-nav="home"
-      className="relative -mt-16 overflow-hidden bg-[linear-gradient(135deg,#ecd6ff_0%,#f6e3fb_38%,#e9d5ff_70%,#f1c4f0_100%)] pt-16 md:-mt-20 md:pt-20">
+      className="relative -mt-16 overflow-hidden bg-[linear-gradient(135deg,#d7b2ff_0%,#ecc3f4_38%,#d9b9ff_70%,#eab0ea_100%)] pt-16 md:-mt-20 md:pt-20">
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[440px] w-[440px] rounded-full bg-[#f6b4e6]/50 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-20 bottom-0 h-[420px] w-[520px] rounded-full bg-[#d4b0ff]/60 blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-14 px-4 pb-20 pt-8 md:px-[8%] lg:min-h-[calc(100vh-80px)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:pb-24">
         <div className="min-w-0">
           <h1 className="text-[46px] font-black leading-[1.05] tracking-tight sm:text-7xl xl:text-[86px]">
-            <span className="block bg-gradient-to-r from-[#3b1a6b] via-[#6a28c9] to-[#9b2cf5] bg-clip-text text-transparent">{c.line1}</span>
+            <span className="block bg-gradient-to-b from-white via-white to-[#d9f6ff] bg-clip-text text-transparent [filter:drop-shadow(0_3px_10px_rgba(110,40,190,.45))]">{c.line1}</span>
             <span className="relative mt-1 inline-block">
-              <span className="bg-gradient-to-r from-[#6a28c9] via-[#9b2cf5] to-[#d03fd6] bg-clip-text text-transparent">{c.line2}</span>
+              <span className="bg-gradient-to-b from-white via-white to-[#c9f1ff] bg-clip-text text-transparent [filter:drop-shadow(0_3px_10px_rgba(110,40,190,.45))]">{c.line2}</span>
               <Swoosh className="bottom-[2%] left-[86%] h-[0.95em] w-[2.4em]" />
             </span>
           </h1>
