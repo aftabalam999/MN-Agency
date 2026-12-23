@@ -7,6 +7,7 @@ import { WhatsAppIcon, MailIcon } from './icons';
 import { NumberCards, DownloadRow, AppCards } from './blocks';
 import { appList } from './apps';
 import { scrollToSection } from './scroll';
+import { AppStrip, Join, Services, Steps, Hosts, Testimonials, Faq } from './AgencySections';
 
 const liveTones = ['bg-[#fff9df]', 'bg-[#ffe2f5]', 'bg-[#e3fde1]', 'bg-[#e1fcff]'];
 const liveScreens = ['discover', 'live', 'party', 'pk'];
@@ -292,6 +293,12 @@ const Home = () => {
   const { content: stats } = useContent('stats');
   const { content: about } = useContent('about');
   const { content: contact } = useContent('contact');
+  const { content: join } = useContent('join');
+  const { content: services } = useContent('services');
+  const { content: steps } = useContent('steps');
+  const { content: hosts } = useContent('hosts');
+  const { content: testimonials } = useContent('testimonials');
+  const { content: faq } = useContent('faq');
 
   // Opening /#about (or clicking a menu link from another page) jumps there.
   useEffect(() => {
@@ -306,11 +313,18 @@ const Home = () => {
   return (
     <>
       <Hero c={hero} link={link} />
+      {apps.showStrip && <AppStrip apps={appList(apps.items)} label={apps.stripLabel} />}
       <Agency c={agency} link={link} buttonText={hero.buttonText} />
+      <Join c={join} link={link} />
+      <Services c={services} />
       <Apps c={apps} />
+      <Steps c={steps} />
       <Live c={live} />
+      <Hosts c={hosts} />
       <Stats c={stats} />
+      <Testimonials c={testimonials} />
       <About c={about} global={global} />
+      <Faq c={faq} />
       <Contact c={contact} global={global} />
     </>
   );

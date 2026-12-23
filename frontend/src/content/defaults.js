@@ -13,6 +13,7 @@ const defaults = {
     email: '',
     address: '',
     logo: '',
+    showWhatsAppButton: true,
   },
 
   menu: {
@@ -57,6 +58,8 @@ const defaults = {
     title: 'Our Apps',
     text: 'MN Agency brings hosts and agents to these live-streaming apps. Pick an app to see how to join it with us.',
     showOnHome: true,
+    showStrip: true,
+    stripLabel: 'Apps we work with',
     items: [
       {
         name: 'Tikko',
@@ -90,6 +93,88 @@ const defaults = {
 
   pages: {
     items: [],
+  },
+
+  join: {
+    show: true,
+    title: 'Who can join',
+    text: 'Whether you want to go live yourself or build a team, there is a place for you at MN Agency.',
+    hostBadge: 'Hosts',
+    hostTitle: 'Go live and earn',
+    hostText: 'Love to talk, sing, dance or play games? Turn your talent into an income.',
+    hostPoints: [
+      { text: 'New hosts are welcome, we help you get started' },
+      { text: 'Stream from home, on your own time' },
+      { text: 'Salary packages and rewards for top hosts' },
+      { text: 'Withdraw your earnings by yourself' },
+    ],
+    hostButton: 'Join as a host',
+    hostLink: '',
+    agentBadge: 'Agents',
+    agentTitle: 'Build your team',
+    agentText: 'Bring hosts to the agency and earn commission on what your team makes.',
+    agentPoints: [
+      { text: 'Earn commission on your team income' },
+      { text: 'Add sub-agents and grow faster' },
+      { text: 'Help from our team to find and train hosts' },
+      { text: 'Support from MN Agency every day' },
+    ],
+    agentButton: 'Become an agent',
+    agentLink: '',
+  },
+
+  services: {
+    show: true,
+    title: 'Our Services',
+    text: 'Everything a host or agent needs, in one agency.',
+    items: [
+      { icon: 'mic', title: 'Host recruitment', text: 'We welcome new hosts and help them set up their profile on the app.' },
+      { icon: 'training', title: 'Training and coaching', text: 'Tips on going live, talking to fans and reaching your targets.' },
+      { icon: 'growth', title: 'Growth and promotion', text: 'Help to grow your fans with events, PK shows and better streams.' },
+      { icon: 'wallet', title: 'Payouts and withdrawals', text: 'Help with salary, rewards and withdrawing your earnings.' },
+      { icon: 'trophy', title: 'Events and rewards', text: 'Take part in agency events, target rewards and PK battles.' },
+      { icon: 'support', title: 'Daily support', text: 'A team you can message on WhatsApp whenever you need help.' },
+    ],
+  },
+
+  steps: {
+    show: true,
+    title: 'How it works',
+    text: '',
+    items: [
+      { title: 'Contact us', text: 'Message us on WhatsApp or tap the agency link.' },
+      { title: 'Pick your app', text: 'Choose the app you want to stream on, like Tikko.' },
+      { title: 'Get set up', text: 'We add you to the agency and explain the targets.' },
+      { title: 'Go live and earn', text: 'Stream on your own time, hit targets and withdraw.' },
+    ],
+  },
+
+  hosts: {
+    show: true,
+    title: 'Our Top Hosts',
+    text: 'Meet some of the hosts streaming with MN Agency.',
+    items: [],
+  },
+
+  testimonials: {
+    show: true,
+    title: 'What our hosts say',
+    text: '',
+    items: [],
+  },
+
+  faq: {
+    show: true,
+    title: 'Questions & Answers',
+    text: '',
+    items: [
+      { q: 'Who can join MN Agency?', a: 'Anyone aged 18 or older who wants to go live as a host, or build a team of hosts as an agent.' },
+      { q: 'Do I need experience?', a: 'No. New hosts are welcome. Our team helps you set up your profile and learn how to go live.' },
+      { q: 'Which apps do you work with?', a: 'Tikko and the other apps listed on our Apps page.' },
+      { q: 'How do I get paid?', a: 'Salary, rewards and commission depend on the app policy and your targets. You withdraw through the methods the app supports, and we help you with every step.' },
+      { q: 'How do I become an agent?', a: 'Tap "Become an agent" or message us on WhatsApp. We will explain how to build your team and earn commission.' },
+      { q: 'How can I contact you?', a: 'Use the WhatsApp or email buttons in the Contact us section.' },
+    ],
   },
 
   live: {
