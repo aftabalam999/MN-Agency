@@ -5,6 +5,9 @@ import SiteLayout from './site/SiteLayout';
 import Home from './site/Home';
 
 const Policy = lazy(() => import('./site/Policy'));
+const AppsPage = lazy(() => import('./site/AppsPage'));
+const AppPage = lazy(() => import('./site/AppPage'));
+const CustomPage = lazy(() => import('./site/CustomPage'));
 const AdminLayout = lazy(() => import('./admin/AdminLayout'));
 const AdminLogin = lazy(() => import('./admin/Login'));
 const ContentAdmin = lazy(() => import('./admin/pages/ContentAdmin'));
@@ -19,6 +22,9 @@ function App() {
         <Routes>
           <Route path="/" element={<SiteLayout />}>
             <Route index element={<Home />} />
+            <Route path="apps" element={<AppsPage />} />
+            <Route path="apps/:slug" element={<AppPage />} />
+            <Route path="p/:slug" element={<CustomPage />} />
             <Route path="terms-conditions" element={<Policy contentKey="terms" />} />
             <Route path="privacy-policy" element={<Policy contentKey="privacy" />} />
             <Route path="child-safety-policy" element={<Policy contentKey="child_safety" />} />

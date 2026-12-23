@@ -70,7 +70,7 @@ const Header = () => {
         <ul className="flex items-center gap-3 sm:gap-6 md:gap-8">
           {items.map((item) => {
             const id = sectionOf(item.path);
-            const isActive = id ? onHome && active === id : pathname === item.path;
+            const isActive = id ? onHome && active === id : pathname === item.path || pathname.startsWith(`${item.path}/`);
             const cls = `relative block whitespace-nowrap py-2 text-[14px] font-semibold transition sm:text-base md:text-lg ${isActive ? 'text-mnink' : 'text-[#6d6680] hover:text-mnink'}`;
             const bar = isActive && <span className="absolute -bottom-0.5 left-1/2 h-[3px] w-6 -translate-x-1/2 rounded-full bg-mnink" />;
             return (

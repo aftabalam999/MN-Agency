@@ -1,29 +1,7 @@
 import { useEffect } from 'react';
 import useContent from '../hooks/useContent';
 import { SwooshTitle } from './parts';
-
-// Text where a blank line starts a new paragraph and "- " starts a bullet.
-const RichText = ({ text = '' }) => (
-  <div className="grid gap-4">
-    {String(text).split(/\n\s*\n/).map((block, i) => {
-      const lines = block.split('\n').filter((l) => l.trim());
-      if (lines.length && lines.every((l) => l.trim().startsWith('- '))) {
-        return (
-          <ul key={i} className="grid list-disc gap-2 pl-6">
-            {lines.map((l, j) => <li key={j}>{l.trim().slice(2)}</li>)}
-          </ul>
-        );
-      }
-      return (
-        <div key={i} className="grid gap-2">
-          {lines.map((l, j) => (l.trim().startsWith('- ')
-            ? <p key={j} className="pl-4">• {l.trim().slice(2)}</p>
-            : <p key={j}>{l}</p>))}
-        </div>
-      );
-    })}
-  </div>
-);
+import { RichText } from './blocks';
 
 // Terms, Privacy and Child Safety pages.
 const Policy = ({ contentKey }) => {

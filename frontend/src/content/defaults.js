@@ -19,6 +19,7 @@ const defaults = {
     items: [
       { label: 'Home', path: '/#home' },
       { label: 'Agency', path: '/#agency' },
+      { label: 'Apps', path: '/apps' },
       { label: 'About', path: '/#about' },
       { label: 'Contact us', path: '/#contact' },
     ],
@@ -50,6 +51,45 @@ const defaults = {
       { title: 'High commission', text: 'Agents earn commission on the total income of their hosts and sub-agents.' },
     ],
     showButton: true,
+  },
+
+  apps: {
+    title: 'Our Apps',
+    text: 'MN Agency brings hosts and agents to these live-streaming apps. Pick an app to see how to join it with us.',
+    showOnHome: true,
+    items: [
+      {
+        name: 'Tikko',
+        slug: 'tikko',
+        logo: '',
+        tagline: 'Go live, chat, host party rooms and play PK shows. Join Tikko as a host or agent with MN Agency.',
+        buttonText: 'Join Tikko agency',
+        agencyLink: '',
+        agencyId: '',
+        appStore: '',
+        googlePlay: '',
+        apk: '',
+        screenshot: '',
+        about: 'Tikko is a social live-streaming app where people go live, chat with fans, host party rooms and challenge other hosts in PK shows.\n\nMN Agency helps new hosts and agents join Tikko, set up their profile, learn the targets and start earning, with our team supporting you every day.',
+        benefitsTitle: 'Why join Tikko with MN Agency',
+        benefits: [
+          { title: 'Fixed salary package', text: 'Top hosts can get a fixed salary package.' },
+          { title: 'Self withdrawal', text: 'Withdraw your earnings by yourself through local bank, e-wallet and other supported methods.' },
+          { title: 'Multiple rewards', text: 'Free target rewards help hosts earn more, easily.' },
+          { title: 'High commission', text: 'Agents earn commission on the income of their hosts and sub-agents.' },
+        ],
+        stepsTitle: 'How to join',
+        steps: [
+          { title: 'Download Tikko', text: 'Install the app and create your account.' },
+          { title: 'Use our agency link', text: 'Tap the agency link or enter the MN Agency ID in the app.' },
+          { title: 'Message us', text: 'Send us your Tikko user ID on WhatsApp so we can welcome you.' },
+        ],
+      },
+    ],
+  },
+
+  pages: {
+    items: [],
   },
 
   live: {

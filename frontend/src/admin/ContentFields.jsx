@@ -4,7 +4,7 @@ import ImageUploader from '../components/ImageUploader';
 // Renders the editor fields described in content/schema.js.
 
 const emptyItem = (fields) =>
-  Object.fromEntries(fields.map((f) => [f.name, f.type === 'toggle' ? false : f.type === 'list' ? [] : '']));
+  Object.fromEntries(fields.filter((f) => f.name).map((f) => [f.name, f.type === 'toggle' ? false : f.type === 'list' ? [] : '']));
 
 let uid = 0;
 const nextId = (prefix) => `${prefix}-${++uid}`;
@@ -147,7 +147,7 @@ const ListField = ({ field, value, onChange, idPrefix }) => {
 // Paths the link fields suggest while typing.
 export const SitePaths = () => (
   <datalist id="mn-site-paths">
-    {['/#home', '/#agency', '/#live', '/#about', '/#contact', '/terms-conditions', '/privacy-policy', '/child-safety-policy'].map((p) => (
+    {['/#home', '/#agency', '/apps', '/apps/tikko', '/#live', '/#about', '/#contact', '/terms-conditions', '/privacy-policy', '/child-safety-policy'].map((p) => (
       <option key={p} value={p} />
     ))}
   </datalist>

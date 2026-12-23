@@ -160,6 +160,63 @@ const schema = [
     ],
   },
 
+  {
+    key: 'apps',
+    title: 'Apps',
+    group: 'Apps and pages',
+    path: '/apps',
+    help: 'Each app gets its own page at /apps/<link name>, e.g. /apps/tikko. Add a new app with "+ Add app" at the bottom of the list.',
+    fields: [
+      { name: 'title', label: 'Title of the apps list', type: 'text' },
+      { name: 'text', label: 'Text under the title', type: 'textarea' },
+      { name: 'showOnHome', label: 'Show the apps on the home page', type: 'toggle' },
+      { name: 'items', label: 'Apps', type: 'list', itemLabel: 'name', fields: [
+        { name: 'name', label: 'App name', type: 'text' },
+        { name: 'slug', label: 'Link name (optional)', type: 'text', hint: 'The page will be /apps/<link name>. Leave empty to use the app name.' },
+        { name: 'logo', label: 'Logo', type: 'image' },
+        { name: 'tagline', label: 'Short line', type: 'textarea', hint: 'Shown on the app card and at the top of its page.' },
+        { name: 'buttonText', label: 'Button text', type: 'text', hint: 'e.g. Join Tikko agency' },
+        { name: 'agencyLink', label: 'Agency link', type: 'text', hint: 'Your agency invite link in this app. Leave empty to open WhatsApp.' },
+        { name: 'agencyId', label: 'Agency ID', type: 'text', hint: 'Shown with a Copy button.' },
+        { name: 'appStore', label: 'App Store link', type: 'text' },
+        { name: 'googlePlay', label: 'Google Play link', type: 'text' },
+        { name: 'apk', label: 'APK download link', type: 'text' },
+        { name: 'screenshot', label: 'Phone screenshot (optional)', type: 'image' },
+        { name: 'about', label: 'About the app', type: 'textarea', rows: 6, hint: 'A blank line starts a new paragraph. Start a line with "- " for a bullet.' },
+        { name: 'benefitsTitle', label: 'Benefits title', type: 'text' },
+        { name: 'benefits', label: 'Benefits', type: 'list', itemLabel: 'title', fields: [
+          { name: 'title', label: 'Title', type: 'text' },
+          { name: 'text', label: 'Text', type: 'textarea' },
+        ] },
+        { name: 'stepsTitle', label: 'Steps title', type: 'text' },
+        { name: 'steps', label: 'How to join steps', type: 'list', itemLabel: 'title', fields: [
+          { name: 'title', label: 'Title', type: 'text' },
+          { name: 'text', label: 'Text', type: 'textarea' },
+        ] },
+      ] },
+    ],
+  },
+  {
+    key: 'pages',
+    title: 'Extra pages',
+    group: 'Apps and pages',
+    path: '/',
+    help: 'Make new pages, e.g. an event, an offer or a guide. Each page is at /p/<link name>. To show one in the menu, add its link in Top menu.',
+    fields: [
+      { name: 'items', label: 'Pages', type: 'list', itemLabel: 'title', fields: [
+        { name: 'title', label: 'Title', type: 'text' },
+        { name: 'slug', label: 'Link name (optional)', type: 'text', hint: 'The page will be /p/<link name>. Leave empty to use the title.' },
+        { name: 'intro', label: 'Introduction', type: 'textarea' },
+        { name: 'image', label: 'Main picture (optional)', type: 'image' },
+        { name: 'sections', label: 'Sections', type: 'list', itemLabel: 'title', fields: [
+          { name: 'title', label: 'Heading', type: 'text' },
+          { name: 'body', label: 'Text', type: 'textarea', rows: 6, hint: 'A blank line starts a new paragraph. Start a line with "- " for a bullet.' },
+          { name: 'image', label: 'Picture (optional)', type: 'image' },
+        ] },
+      ] },
+    ],
+  },
+
   legal('terms', 'Terms & Conditions', '/terms-conditions'),
   legal('privacy', 'Privacy Policy', '/privacy-policy'),
   legal('child_safety', 'Child Safety Policy', '/child-safety-policy'),

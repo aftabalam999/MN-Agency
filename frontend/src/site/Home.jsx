@@ -3,15 +3,11 @@ import { useLocation } from 'react-router-dom';
 import useContent, { waLink } from '../hooks/useContent';
 import PhoneMockup from '../components/PhoneMockup';
 import { SwooshTitle, Swoosh, AgencyButton, Bubbles, Star } from './parts';
-import { WhatsAppIcon, MailIcon, AppleIcon, PlayIcon, AndroidIcon } from './icons';
+import { WhatsAppIcon, MailIcon } from './icons';
+import { NumberCards, DownloadRow, AppCards } from './blocks';
+import { appList } from './apps';
 import { scrollToSection } from './scroll';
 
-const cardTones = [
-  { bg: 'bg-[#fff9df]', num: 'text-[#f9e7a1]' },
-  { bg: 'bg-[#e1fcff]', num: 'text-[#b5eef8]' },
-  { bg: 'bg-[#ffe2f5]', num: 'text-[#ffc1ea]' },
-  { bg: 'bg-[#e3fde1]', num: 'text-[#b9f2b3]' },
-];
 const liveTones = ['bg-[#fff9df]', 'bg-[#ffe2f5]', 'bg-[#e3fde1]', 'bg-[#e1fcff]'];
 const liveScreens = ['discover', 'live', 'party', 'pk'];
 const titleCls = 'text-center text-[34px] leading-tight sm:text-5xl lg:text-6xl';
@@ -25,32 +21,6 @@ const GiftChip = () => (
     <span className="ml-1 bg-gradient-to-b from-[#fff2a8] to-[#ffb300] bg-clip-text text-xl font-black italic text-transparent">x88</span>
   </div>
 );
-
-const storeLook = {
-  apple: { icon: <AppleIcon className="h-7 w-7" />, small: 'Download on the' },
-  google: { icon: <PlayIcon className="h-7 w-7" />, small: 'GET IT ON' },
-};
-
-const DownloadButton = ({ d }) => {
-  const type = String(d.type || '').trim().toLowerCase();
-  const look = storeLook[type];
-  if (look) {
-    return (
-      <a href={d.url} target="_blank" rel="noopener noreferrer"
-        className="inline-flex min-h-[52px] items-center gap-2.5 rounded-xl bg-white px-4 text-mnink shadow-sm transition hover:-translate-y-0.5">
-        {look.icon}
-        <span className="leading-tight"><span className="block text-[10px]">{look.small}</span><span className="block text-base font-semibold">{d.label}</span></span>
-      </a>
-    );
-  }
-  return (
-    <a href={d.url} target="_blank" rel="noopener noreferrer"
-      className="inline-flex min-h-[52px] items-center gap-2.5 rounded-xl border-2 border-white/90 bg-white/30 px-4 font-semibold text-mnink transition hover:bg-white/60">
-      <span className="grid h-7 w-7 place-items-center rounded-md bg-[#2bc4a0] text-white"><AndroidIcon className="h-5 w-5" /></span>
-      {d.label}
-    </a>
-  );
-};
 
 const Hero = ({ c, link }) => {
   const downloads = (c.downloads || []).filter((d) => d?.url);
@@ -80,9 +50,7 @@ const Hero = ({ c, link }) => {
           {downloads.length > 0 && (
             <>
               <p className="mt-8 text-sm text-[#6d6680]">{c.downloadText}</p>
-              <div className="mt-3 flex flex-wrap gap-4">
-                {downloads.map((d) => <DownloadButton key={d.label + d.url} d={d} />)}
-              </div>
+              <div className="mt-3"><DownloadRow items={downloads} /></div>
             </>
           )}
         </div>
@@ -103,20 +71,7 @@ const Agency = ({ c, link, buttonText }) => (
   <section id="agency" data-nav="agency" className="bg-white">
     <div className="mx-auto max-w-[1240px] px-4 py-20 md:px-8 md:py-28">
       <SwooshTitle text={c.title} className={titleCls} />
-      <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-9">
-        {(c.cards || []).filter((x) => x?.title).map((card, i) => {
-          const tone = cardTones[i % cardTones.length];
-          return (
-            <div key={i} className={`relative min-h-[170px] overflow-hidden rounded-3xl p-6 md:min-h-[180px] md:p-7 ${tone.bg}`}>
-              <h3 className="relative z-10 text-xl font-semibold text-mnink md:text-[22px]">{i + 1}. {card.title}</h3>
-              <p className="relative z-10 mt-3 max-w-[82%] leading-relaxed text-[#4b4462] md:text-lg">{card.text}</p>
-              <span className={`absolute -bottom-6 right-1 select-none text-[92px] font-black italic leading-none ${tone.num}`} aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      <div className="mt-14"><NumberCards items={c.cards} /></div>
       {c.showButton && (
         <div className="mt-12 flex justify-center">
           <AgencyButton to={link}>{buttonText}</AgencyButton>
@@ -125,6 +80,22 @@ const Agency = ({ c, link, buttonText }) => (
     </div>
   </section>
 );
+
+/* ---------- Our apps ---------- */
+
+const Apps = ({ c }) => {
+  const apps = appList(c.items);
+  if (!c.showOnHome || !apps.length) return null;
+  return (
+    <section id="apps" data-nav="agency" className="bg-white">
+      <div className="mx-auto max-w-[1240px] px-4 pb-20 md:px-8 md:pb-28">
+        <SwooshTitle text={c.title} className={titleCls} />
+        {c.text && <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-[#5b5470]">{c.text}</p>}
+        <div className="mt-14"><AppCards apps={apps} /></div>
+      </div>
+    </section>
+  );
+};
 
 /* ---------- Go Live Streaming & Chat ---------- */
 
@@ -317,6 +288,7 @@ const Home = () => {
   const { content: hero, global } = useContent('hero');
   const { content: agency } = useContent('agency');
   const { content: live } = useContent('live');
+  const { content: apps } = useContent('apps');
   const { content: stats } = useContent('stats');
   const { content: about } = useContent('about');
   const { content: contact } = useContent('contact');
@@ -335,6 +307,7 @@ const Home = () => {
     <>
       <Hero c={hero} link={link} />
       <Agency c={agency} link={link} buttonText={hero.buttonText} />
+      <Apps c={apps} />
       <Live c={live} />
       <Stats c={stats} />
       <About c={about} global={global} />
