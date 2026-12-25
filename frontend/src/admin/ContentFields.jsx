@@ -147,7 +147,7 @@ const ListField = ({ field, value, onChange, idPrefix }) => {
 // Paths the link fields suggest while typing.
 export const SitePaths = () => (
   <datalist id="mn-site-paths">
-    {['/#home', '/#agency', '/apps', '/apps/tikko', '/#live', '/#about', '/#contact', '/terms-conditions', '/privacy-policy', '/child-safety-policy'].map((p) => (
+    {['/#home', '/#agency', '/apps', '/apps/tikko', '/blog', '/#live', '/#about', '/#contact', '/terms-conditions', '/privacy-policy', '/child-safety-policy'].map((p) => (
       <option key={p} value={p} />
     ))}
   </datalist>

@@ -12,7 +12,7 @@ const Logo = ({ global, to = '/', small }) => (
         {initials(global.name)}
       </span>
     )}
-    <span className="hidden truncate bg-gradient-to-r sm:inline from-mnviolet via-mnpink to-mnorange bg-clip-text text-lg font-black uppercase tracking-wide text-transparent sm:text-xl">
+    <span className="truncate bg-gradient-to-r from-mnviolet via-mnpink to-mnorange bg-clip-text text-lg font-black uppercase tracking-wide text-transparent sm:text-xl">
       {global.name}
     </span>
   </Link>

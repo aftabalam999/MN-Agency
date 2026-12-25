@@ -307,6 +307,47 @@ const schema = [
     ],
   },
   {
+    key: 'special',
+    title: 'What makes us special',
+    group: 'Home page',
+    path: '/#special',
+    fields: [
+      { name: 'show', label: 'Show this section', type: 'toggle' },
+      { name: 'title', label: 'Title', type: 'text' },
+      { name: 'text', label: 'Text under the title (optional)', type: 'textarea' },
+      { name: 'items', label: 'Cards', type: 'list', itemLabel: 'title', hint: 'The owner name is shown under the first card.', fields: [
+        { name: 'icon', label: 'Icon', type: 'text', hint: 'One of: mic, training, growth, wallet, trophy, support, star, heart' },
+        { name: 'title', label: 'Title', type: 'text' },
+        { name: 'text', label: 'Text', type: 'textarea', rows: 5 },
+      ] },
+    ],
+  },
+  {
+    key: 'blog',
+    title: 'Blog and meet-ups',
+    group: 'Apps and pages',
+    path: '/blog',
+    help: 'Each post gets its own page at /blog/<link name>. Use it for meet-ups, events, news and tips. Add a post with "+ Add post".',
+    fields: [
+      { name: 'title', label: 'Title of the blog', type: 'text' },
+      { name: 'text', label: 'Text under the title', type: 'textarea' },
+      { name: 'showOnHome', label: 'Show the latest 3 posts on the home page', type: 'toggle' },
+      { name: 'posts', label: 'Posts', type: 'list', itemLabel: 'title', fields: [
+        { name: 'title', label: 'Title', type: 'text' },
+        { name: 'slug', label: 'Link name (optional)', type: 'text', hint: 'The page will be /blog/<link name>. Leave empty to use the title.' },
+        { name: 'category', label: 'Category', type: 'text', hint: 'e.g. Meet-up, News, Tips' },
+        { name: 'date', label: 'Date (optional)', type: 'text', hint: 'e.g. 2026-12-20' },
+        { name: 'image', label: 'Cover photo', type: 'image' },
+        { name: 'excerpt', label: 'Short summary', type: 'textarea', hint: 'Shown on the post card.' },
+        { name: 'body', label: 'Full text', type: 'textarea', rows: 8, hint: 'A blank line starts a new paragraph. Start a line with "- " for a bullet.' },
+        { name: 'photos', label: 'Photo gallery', type: 'list', itemLabel: 'caption', fields: [
+          { name: 'image', label: 'Photo', type: 'image' },
+          { name: 'caption', label: 'Caption (optional)', type: 'text' },
+        ] },
+      ] },
+    ],
+  },
+  {
     key: 'pages',
     title: 'Extra pages',
     group: 'Apps and pages',
