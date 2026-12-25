@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import useContent, { waLink } from '../hooks/useContent';
 import PhoneMockup from '../components/PhoneMockup';
 import { SwooshTitle, Swoosh, AgencyButton, Bubbles, Star } from './parts';
@@ -7,7 +7,9 @@ import { WhatsAppIcon, MailIcon } from './icons';
 import { NumberCards, DownloadRow, AppCards } from './blocks';
 import { appList } from './apps';
 import { scrollToSection } from './scroll';
-import { AppStrip, Join, Services, Steps, Hosts, Testimonials, Faq } from './AgencySections';
+import { AppStrip, Join, Services, Steps, Hosts, Testimonials, Faq, Special } from './AgencySections';
+import { PostCards } from './blog';
+import { postList } from './posts';
 
 const liveTones = ['bg-[#fff9df]', 'bg-[#ffe2f5]', 'bg-[#e3fde1]', 'bg-[#e1fcff]'];
 const liveScreens = ['discover', 'live', 'party', 'pk'];
@@ -282,6 +284,23 @@ const Contact = ({ c, global }) => {
   );
 };
 
+/* ---------- Blog ---------- */
+
+const BlogSection = ({ c }) => {
+  const posts = postList(c.posts).slice(0, 3);
+  if (!c.showOnHome || !posts.length) return null;
+  return (
+    <section id="blog" data-nav="about" className="bg-white">
+      <div className="mx-auto max-w-[1240px] px-4 pb-20 md:px-8 md:pb-28">
+        <SwooshTitle text={c.title} className={titleCls} />
+        {c.text && <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-[#5b5470]">{c.text}</p>}
+        <div className="mt-14"><PostCards posts={posts} /></div>
+        <div className="mt-10 text-center"><Link to="/blog" className="font-bold text-mnviolet hover:underline">See all posts →</Link></div>
+      </div>
+    </section>
+  );
+};
+
 /* ---------- The page ---------- */
 
 const Home = () => {
@@ -299,6 +318,8 @@ const Home = () => {
   const { content: hosts } = useContent('hosts');
   const { content: testimonials } = useContent('testimonials');
   const { content: faq } = useContent('faq');
+  const { content: special } = useContent('special');
+  const { content: blog } = useContent('blog');
 
   // Opening /#about (or clicking a menu link from another page) jumps there.
   useEffect(() => {
@@ -318,11 +339,13 @@ const Home = () => {
       <Join c={join} link={link} />
       <Services c={services} />
       <Apps c={apps} />
+      <Special c={special} owner={global.owner} />
       <Steps c={steps} />
       <Live c={live} />
       <Hosts c={hosts} />
       <Stats c={stats} />
       <Testimonials c={testimonials} />
+      <BlogSection c={blog} />
       <About c={about} global={global} />
       <Faq c={faq} />
       <Contact c={contact} global={global} />

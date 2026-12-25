@@ -31,6 +31,7 @@ const CopyId = ({ value }) => {
 const AppPage = () => {
   const { slug } = useParams();
   const { content: c, global, loading } = useContent('apps');
+  const { content: agency } = useContent('agency');
   const app = appList(c.items).find((a) => a.slug === slug);
 
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
@@ -42,8 +43,15 @@ const AppPage = () => {
 
   const wa = waLink(global.whatsapp, `Hi ${global.owner}, I want to join ${app.name} with ${global.name}.`);
   const link = app.agencyLink || wa || '/#contact';
-  const benefits = (app.benefits || []).filter((b) => b?.title);
-  const steps = (app.steps || []).filter((s) => s?.title);
+  // Apps without their own benefits or steps use the agency's.
+  const ownBenefits = (app.benefits || []).filter((b) => b?.title);
+  const benefits = ownBenefits.length ? ownBenefits : (agency.cards || []).filter((b) => b?.title);
+  const ownSteps = (app.steps || []).filter((s) => s?.title);
+  const steps = ownSteps.length ? ownSteps : [
+    { title: `Download ${app.name}`, text: 'Install the app and create your account.' },
+    { title: 'Use our agency link', text: `Tap the agency link or enter the ${global.name} ID in the app.` },
+    { title: 'Message us', text: `Send us your ${app.name} user ID on WhatsApp so we can welcome you.` },
+  ];
 
   return (
     <>

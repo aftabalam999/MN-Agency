@@ -244,3 +244,32 @@ export const Faq = ({ c }) => {
     </Wrap>
   );
 };
+
+/* ---------- What makes us special ---------- */
+
+const specialTones = ['bg-[linear-gradient(160deg,#fff4d6,#ffe2f5)]', 'bg-[linear-gradient(160deg,#e1fcff,#efe6ff)]', 'bg-[linear-gradient(160deg,#e3fde1,#e1fcff)]'];
+
+export const Special = ({ c, owner }) => {
+  const items = (c.items || []).filter((s) => s?.title);
+  if (!c.show || !items.length) return null;
+  return (
+    <Wrap id="special" nav="agency">
+      <Intro title={c.title} text={c.text} />
+      <div className={`mt-14 grid gap-6 md:gap-9 ${items.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+        {items.map((s, i) => {
+          const icon = iconPaths[String(s.icon || '').trim().toLowerCase()] ? String(s.icon).trim().toLowerCase() : iconOrder[(i + 4) % iconOrder.length];
+          return (
+            <div key={i} className={`relative overflow-hidden rounded-[32px] p-7 md:p-10 ${specialTones[i % specialTones.length]}`}>
+              <span className={`grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${iconTones[i % iconTones.length]}`}>
+                <Icon name={icon} className="h-8 w-8" />
+              </span>
+              <h3 className="mt-6 text-3xl font-black text-mnink md:text-4xl">{s.title}</h3>
+              {s.text && <p className="mt-4 text-lg leading-relaxed text-[#3f3657] md:text-xl">{s.text}</p>}
+              {i === 0 && owner && <p className="mt-5 font-bold text-mnviolet">— {owner}, owner of MN Agency</p>}
+            </div>
+          );
+        })}
+      </div>
+    </Wrap>
+  );
+};

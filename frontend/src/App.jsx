@@ -8,6 +8,8 @@ const Policy = lazy(() => import('./site/Policy'));
 const AppsPage = lazy(() => import('./site/AppsPage'));
 const AppPage = lazy(() => import('./site/AppPage'));
 const CustomPage = lazy(() => import('./site/CustomPage'));
+const BlogPage = lazy(() => import('./site/BlogPage'));
+const BlogPost = lazy(() => import('./site/BlogPost'));
 const AdminLayout = lazy(() => import('./admin/AdminLayout'));
 const AdminLogin = lazy(() => import('./admin/Login'));
 const ContentAdmin = lazy(() => import('./admin/pages/ContentAdmin'));
@@ -25,6 +27,8 @@ function App() {
             <Route path="apps" element={<AppsPage />} />
             <Route path="apps/:slug" element={<AppPage />} />
             <Route path="p/:slug" element={<CustomPage />} />
+            <Route path="blog" element={<BlogPage />} />
+            <Route path="blog/:slug" element={<BlogPost />} />
             <Route path="terms-conditions" element={<Policy contentKey="terms" />} />
             <Route path="privacy-policy" element={<Policy contentKey="privacy" />} />
             <Route path="child-safety-policy" element={<Policy contentKey="child_safety" />} />
